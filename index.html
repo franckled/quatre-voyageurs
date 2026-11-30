@@ -1,34 +1,1712 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#18251f"><meta name="description" content="18 jours avant l'inconnu. Un calendrier secret pour quatre voyageurs.">
-  <title>Quatre voyageurs — 18 jours avant l'inconnu</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Quatre Voyageurs — 18 jours avant l'inconnu</title>
+  <meta name="description" content="Un grimoire enchanté de 18 portes étoilées avant le grand départ du 19 décembre 2026." />
+  <meta property="og:title" content="Quatre Voyageurs — Un secret se prépare..." />
+  <meta property="og:description" content="Dix-huit nuits, dix-huit énigmes étoilées avant de lever le voile sur notre destination." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #040611;
+      --bg-mid: #0a1029;
+      --bg-royal: #141236;
+      --gold-100: #fef6d8;
+      --gold-300: #f6d379;
+      --gold-400: #e5b84b;
+      --gold-500: #c89428;
+      --gold-700: #7c5611;
+      --emerald-glow: rgba(45, 212, 191, 0.16);
+      --violet-glow: rgba(167, 139, 250, 0.18);
+      --crimson-wax: #8b1e2b;
+      --crimson-light: #b92b3d;
+      --parchment-bg: #fbf5e6;
+      --parchment-edge: #e9d7b1;
+      --ink-dark: #23190f;
+      --ink-muted: #5a4632;
+      --glass-bg: rgba(13, 19, 48, 0.62);
+      --glass-border: rgba(246, 211, 121, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 50% 0%, #161844 0%, #090d24 48%, #040611 100%);
+      color: var(--gold-100);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.6;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Aurora Borealis Curtains */
+    .aurora-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .aurora {
+      position: absolute;
+      width: 140%;
+      height: 55vh;
+      top: -12vh;
+      left: -20%;
+      filter: blur(55px);
+      opacity: 0.65;
+      mix-blend-mode: screen;
+      animation: auroraDrift 18s ease-in-out infinite alternate;
+    }
+
+    .aurora-1 {
+      background: radial-gradient(ellipse at 30% 40%, rgba(45, 212, 191, 0.24), transparent 65%),
+                  radial-gradient(ellipse at 70% 30%, rgba(139, 92, 246, 0.26), transparent 60%);
+    }
+
+    .aurora-2 {
+      top: 10vh;
+      animation-duration: 24s;
+      animation-direction: alternate-reverse;
+      background: radial-gradient(ellipse at 60% 50%, rgba(245, 158, 11, 0.14), transparent 60%),
+                  radial-gradient(ellipse at 25% 60%, rgba(56, 189, 248, 0.18), transparent 65%);
+    }
+
+    @keyframes auroraDrift {
+      0% { transform: translate3d(-4%, -2%, 0) rotate(-2deg) scale(1); }
+      50% { transform: translate3d(3%, 3%, 0) rotate(1.5deg) scale(1.06); }
+      100% { transform: translate3d(-2%, 1%, 0) rotate(-1deg) scale(1.02); }
+    }
+
+    /* Interactive Sky Canvas */
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Main Container */
+    .page-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 20px 64px;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(10, 15, 38, 0.72);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      margin-bottom: 34px;
+    }
+
+    .brand-tag {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+    }
+
+    .brand-tag span.star-pulse {
+      display: inline-block;
+      color: var(--gold-400);
+      animation: twinkle 2.8s infinite ease-in-out;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .magic-btn {
+      appearance: none;
+      border: 1px solid rgba(246, 211, 121, 0.45);
+      background: linear-gradient(135deg, rgba(229, 184, 75, 0.18), rgba(139, 92, 246, 0.18));
+      color: var(--gold-100);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 18px rgba(229, 184, 75, 0.15);
+    }
+
+    .magic-btn:hover {
+      border-color: var(--gold-300);
+      background: linear-gradient(135deg, rgba(229, 184, 75, 0.32), rgba(139, 92, 246, 0.28));
+      transform: translateY(-1px);
+      box-shadow: 0 0 26px rgba(246, 211, 121, 0.35);
+    }
+
+    .magic-btn.active {
+      background: linear-gradient(135deg, rgba(229, 184, 75, 0.42), rgba(45, 212, 191, 0.24));
+      border-color: var(--gold-300);
+      color: #fff;
+    }
+
+    .lantern-hint {
+      font-size: 0.76rem;
+      color: rgba(254, 246, 216, 0.72);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      position: relative;
+      padding: 28px 16px 36px;
+      margin-bottom: 24px;
+    }
+
+    .astrolabe-wrap {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(460px, 88vw);
+      height: min(460px, 88vw);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      opacity: 0.22;
+      z-index: -1;
+    }
+
+    .astrolabe-svg {
+      width: 100%;
+      height: 100%;
+      animation: spinSlow 90s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    h1.hero-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2.2rem, 6vw, 4.1rem);
+      font-weight: 700;
+      line-height: 1.15;
+      background: linear-gradient(180deg, #fffdf5 0%, #f6d379 52%, #c89428 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 24px rgba(229, 184, 75, 0.28));
+      margin-bottom: 10px;
+    }
+
+    h1.hero-title em {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.08em;
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.25rem, 2.8vw, 1.7rem);
+      font-style: italic;
+      color: var(--gold-300);
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+
+    .hero-poem {
+      max-width: 650px;
+      margin: 0 auto 28px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.2vw, 1.32rem);
+      color: rgba(254, 246, 216, 0.88);
+      line-height: 1.7;
+    }
+
+    /* Countdown Pill */
+    .countdown-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 28px;
+      border-radius: 24px;
+      background: linear-gradient(160deg, rgba(19, 27, 66, 0.78), rgba(9, 13, 35, 0.88));
+      border: 1px solid rgba(246, 211, 121, 0.35);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(246, 211, 121, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .countdown-grid {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 3vw, 28px);
+    }
+
+    .time-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 54px;
+    }
+
+    .time-val {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+      font-weight: 700;
+      color: var(--gold-300);
+      line-height: 1.1;
+      text-shadow: 0 0 18px rgba(246, 211, 121, 0.4);
+    }
+
+    .time-lbl {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(254, 246, 216, 0.68);
+      margin-top: 4px;
+    }
+
+    .time-sep {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: rgba(246, 211, 121, 0.45);
+      margin-top: -12px;
+    }
+
+    .countdown-caption {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: rgba(254, 246, 216, 0.75);
+      letter-spacing: 0.04em;
+    }
+
+    /* Constellation Progress Tracker */
+    .constellation-card {
+      margin: 18px auto 38px;
+      padding: 18px 20px 14px;
+      border-radius: 24px;
+      background: rgba(11, 16, 42, 0.64);
+      border: 1px solid rgba(246, 211, 121, 0.22);
+      backdrop-filter: blur(10px);
+      text-align: center;
+    }
+
+    .constellation-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding: 0 6px;
+    }
+
+    .constellation-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      color: var(--gold-300);
+      text-transform: uppercase;
+    }
+
+    .constellation-count {
+      font-size: 0.84rem;
+      color: rgba(254, 246, 216, 0.82);
+    }
+
+    .constellation-svg {
+      width: 100%;
+      max-width: 860px;
+      height: 76px;
+      display: block;
+      margin: 0 auto;
+      overflow: visible;
+    }
+
+    /* Section Heading */
+    .section-banner {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .section-banner h2 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+      letter-spacing: 0.16em;
+      color: var(--gold-300);
+      margin-bottom: 6px;
+    }
+
+    .section-banner p {
+      font-size: 0.88rem;
+      color: rgba(254, 246, 216, 0.74);
+    }
+
+    /* Calendar Grid */
+    .doors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+
+    @media (min-width: 900px) {
+      .doors-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    /* 3D Door Card */
+    .door-slot {
+      perspective: 1100px;
+      height: 196px;
+    }
+
+    .door-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      user-select: none;
+    }
+
+    .door-card:hover {
+      transform: translateY(-5px) scale(1.02);
+    }
+
+    /* Locked State */
+    .door-card.locked {
+      background: linear-gradient(155deg, rgba(16, 24, 58, 0.85), rgba(8, 12, 32, 0.92));
+      border: 1px solid rgba(246, 211, 121, 0.2);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .door-card.locked:hover {
+      border-color: rgba(246, 211, 121, 0.38);
+    }
+
+    .door-card.shake {
+      animation: gentleShake 0.45s ease;
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      22% { transform: translateX(-6px) rotate(-1.5deg); }
+      45% { transform: translateX(6px) rotate(1.5deg); }
+      70% { transform: translateX(-4px); }
+    }
+
+    /* Available State */
+    .door-card.available {
+      background: linear-gradient(155deg, rgba(35, 31, 84, 0.92), rgba(16, 21, 56, 0.96));
+      border: 1.5px solid var(--gold-300);
+      box-shadow: 0 0 28px rgba(246, 211, 121, 0.28), inset 0 0 22px rgba(246, 211, 121, 0.14);
+      animation: auraPulse 3.2s infinite ease-in-out;
+    }
+
+    @keyframes auraPulse {
+      0%, 100% { box-shadow: 0 0 22px rgba(246, 211, 121, 0.24), inset 0 0 18px rgba(246, 211, 121, 0.1); }
+      50% { box-shadow: 0 0 36px rgba(246, 211, 121, 0.48), inset 0 0 26px rgba(246, 211, 121, 0.22); }
+    }
+
+    /* Opened State */
+    .door-card.opened {
+      background: linear-gradient(160deg, rgba(251, 245, 230, 0.14), rgba(229, 184, 75, 0.16));
+      border: 1px solid rgba(246, 211, 121, 0.55);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38), inset 0 0 20px rgba(246, 211, 121, 0.12);
+    }
+
+    /* Inner Arch Frame */
+    .door-arch {
+      position: absolute;
+      inset: 8px;
+      border-radius: 14px 14px 12px 12px;
+      border: 1px solid rgba(246, 211, 121, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 10px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .door-arch::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72%;
+      height: 4px;
+      background: radial-gradient(circle, var(--gold-300), transparent);
+      opacity: 0.6;
+    }
+
+    .door-day {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--gold-300);
+      line-height: 1;
+    }
+
+    .door-month {
+      font-size: 0.66rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(254, 246, 216, 0.62);
+      margin-top: 2px;
+    }
+
+    .door-emblem {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-300);
+      transition: transform 0.35s ease;
+    }
+
+    .door-card:hover .door-emblem {
+      transform: scale(1.12);
+    }
+
+    /* Wax Seal for Available Doors */
+    .wax-seal {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, var(--crimson-light), var(--crimson-wax) 70%, #560f18 100%);
+      border: 2px solid rgba(246, 211, 121, 0.65);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5), inset 0 0 8px rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-200, #fde68a);
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1rem;
+      animation: sealBreath 2.4s infinite ease-in-out;
+    }
+
+    @keyframes sealBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .door-status-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: rgba(254, 246, 216, 0.78);
+      line-height: 1.25;
+      max-width: 100%;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .door-card.available .door-status-label {
+      color: var(--gold-300);
+      font-weight: 600;
+    }
+
+    /* Grand Finale Section (Dec 19) */
+    .finale-wrapper {
+      margin: 20px auto 44px;
+      border-radius: 28px;
+      padding: 3px;
+      background: linear-gradient(135deg, rgba(246, 211, 121, 0.55), rgba(167, 139, 250, 0.35), rgba(45, 212, 191, 0.35), rgba(246, 211, 121, 0.55));
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.6);
+    }
+
+    .finale-inner {
+      border-radius: 26px;
+      background: radial-gradient(circle at 50% 0%, #1d1b4b 0%, #090d26 75%);
+      padding: clamp(28px, 5vw, 48px) 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .finale-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(246, 211, 121, 0.45);
+      background: rgba(246, 211, 121, 0.1);
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-300);
+      margin-bottom: 16px;
+    }
+
+    .finale-locked h3 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      color: var(--gold-300);
+      margin-bottom: 12px;
+    }
+
+    .finale-locked p {
+      max-width: 580px;
+      margin: 0 auto;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.22rem;
+      color: rgba(254, 246, 216, 0.84);
+    }
+
+    .finale-unlocked h3 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.9rem, 4.8vw, 3.3rem);
+      background: linear-gradient(180deg, #fffdf5 0%, #f6d379 55%, #c89428 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .finale-cities {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.15rem, 2.8vw, 1.75rem);
+      letter-spacing: 0.2em;
+      color: #fde68a;
+      margin-bottom: 18px;
+    }
+
+    .finale-message {
+      max-width: 640px;
+      margin: 0 auto 24px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.2rem, 2.4vw, 1.48rem);
+      font-style: italic;
+      color: rgba(254, 246, 216, 0.94);
+      line-height: 1.65;
+    }
+
+    /* Illuminated Parchment Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(3, 5, 16, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .parchment-modal {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      border-radius: 26px;
+      background: radial-gradient(circle at 50% 20%, #fffcf3 0%, var(--parchment-bg) 62%, var(--parchment-edge) 100%);
+      color: var(--ink-dark);
+      padding: clamp(26px, 5vw, 40px) clamp(22px, 4.5vw, 36px);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78), 0 0 0 2px var(--gold-400), inset 0 0 40px rgba(200, 148, 40, 0.18);
+      text-align: center;
+      transform: translateY(18px) scale(0.95);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open .parchment-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(124, 86, 17, 0.35);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--ink-dark);
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--gold-300);
+      transform: rotate(90deg);
+    }
+
+    .modal-date-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-700);
+      margin-bottom: 12px;
+    }
+
+    .modal-illustration {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229, 184, 75, 0.25), rgba(229, 184, 75, 0.05));
+      border: 1.5px solid rgba(200, 148, 40, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8c5d12;
+      animation: floatGentle 4s ease-in-out infinite;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .modal-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.3rem, 3.2vw, 1.75rem);
+      color: #3a2409;
+      margin-bottom: 14px;
+      line-height: 1.25;
+    }
+
+    .modal-divider {
+      width: 110px;
+      height: 2px;
+      margin: 0 auto 18px;
+      background: linear-gradient(90deg, transparent, var(--gold-500), transparent);
+    }
+
+    .modal-riddle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.25rem, 2.7vw, 1.52rem);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--ink-dark);
+      line-height: 1.65;
+      margin-bottom: 24px;
+    }
+
+    .stardust-action {
+      appearance: none;
+      border: 1px solid var(--gold-500);
+      background: linear-gradient(135deg, #2d1e0c, #4b3214);
+      color: var(--gold-100);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 10px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(58, 36, 9, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .stardust-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(58, 36, 9, 0.35);
+    }
+
+    /* Toast Message */
+    .toast-banner {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      z-index: 60;
+      background: rgba(13, 19, 48, 0.94);
+      border: 1px solid var(--gold-300);
+      color: var(--gold-100);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.12rem;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s ease;
+      text-align: center;
+      max-width: 92vw;
+    }
+
+    .toast-banner.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer & Master Key */
+    footer {
+      text-align: center;
+      padding-top: 16px;
+      border-top: 1px solid rgba(246, 211, 121, 0.14);
+      color: rgba(254, 246, 216, 0.58);
+      font-size: 0.8rem;
+    }
+
+    .master-controls {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .master-key-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px dashed rgba(246, 211, 121, 0.25);
+      color: rgba(246, 211, 121, 0.55);
+      font-size: 0.74rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .master-key-btn:hover, .master-key-btn.active {
+      border-color: var(--gold-300);
+      color: var(--gold-300);
+      background: rgba(246, 211, 121, 0.08);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+  </style>
 </head>
 <body>
-  <div class="grain"></div><header class="top"><span class="brand">LE CARNET DES VOYAGEURS</span><button id="music" class="music" aria-pressed="false"><span class="music-dot"></span><span id="musicLabel">Activer l'ambiance</span></button></header>
-  <main>
-    <section class="hero hero-enchanted">
-      <div class="hero-art" role="img" aria-label="Une porte enchantée s'ouvre sur un ciel étoilé"></div>
-      <div class="hero-content">
-        <div class="eyebrow"><span class="tiny-star">✧</span> UNE AVENTURE SECRÈTE VOUS ATTEND <span class="tiny-star">✧</span></div>
-        <h1>Quatre <em>voyageurs</em></h1>
-        <p class="subtitle">et la porte des merveilles</p>
-        <div class="ornament"><span></span> ✦ <span></span></div>
-        <p class="intro">Il existe quelque part une porte que l'on ne voit qu'en décembre…<br>Chaque matin, elle vous confiera un fragment de mystère.<br>À vous quatre de réunir les étoiles pour découvrir où elle mène.</p>
-        <div class="countdown"><span id="countNumber">—</span><span id="countLabel">jours avant le grand départ</span></div>
-        <div class="hero-whisper">Approchez… le premier secret n'attend que vous <span>✦</span></div>
+
+  <div class="aurora-layer" aria-hidden="true">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+  </div>
+
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <main class="page-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand-tag">
+        <span class="star-pulse">✦</span>
+        <span>Le Grimoire des Voyageurs</span>
       </div>
-      <div class="hero-sparkle sparkle-one">✧</div><div class="hero-sparkle sparkle-two">✦</div><div class="hero-sparkle sparkle-three">✧</div>
+      <div class="top-controls">
+        <span class="lantern-hint">✨ Touche le ciel pour lâcher une lanterne</span>
+        <button id="audio-toggle" class="magic-btn" type="button">
+          <span id="audio-icon">🎵</span>
+          <span id="audio-label">Activer la musique féérique</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="astrolabe-wrap" aria-hidden="true">
+        <svg class="astrolabe-svg" viewBox="0 0 400 400" fill="none" stroke="#f6d379">
+          <circle cx="200" cy="200" r="190" stroke-width="1" stroke-dasharray="4 6" />
+          <circle cx="200" cy="200" r="165" stroke-width="1.2" />
+          <circle cx="200" cy="200" r="125" stroke-width="0.8" stroke-dasharray="2 4" />
+          <circle cx="200" cy="200" r="78" stroke-width="1" />
+          <polygon points="200,12 222,178 388,200 222,222 200,388 178,222 12,200 178,178" stroke-width="0.9" />
+          <polygon points="67,67 212,188 333,67 212,212 333,333 188,212 67,333 188,188" stroke-width="0.6" />
+        </svg>
+      </div>
+
+      <p class="eyebrow">Une surprise enchantée à découvrir ensemble</p>
+      <h1 class="hero-title">Quatre <em>voyageurs</em></h1>
+      <p class="hero-subtitle">18 jours avant l’inconnu</p>
+      <p class="hero-poem">
+        Un secret sommeille derrière ces dix-huit portes étoilées.<br />
+        Chaque nuit à minuit, un nouveau sortilège lève un coin du voile…<br />
+        mais saurez-vous deviner le royaume qui nous attend avant le lever du jour&nbsp;?
+      </p>
+
+      <div class="countdown-box" aria-live="polite">
+        <div class="countdown-grid">
+          <div class="time-unit">
+            <span class="time-val" id="cd-days">--</span>
+            <span class="time-lbl">Jours</span>
+          </div>
+          <span class="time-sep">:</span>
+          <div class="time-unit">
+            <span class="time-val" id="cd-hours">--</span>
+            <span class="time-lbl">Heures</span>
+          </div>
+          <span class="time-sep">:</span>
+          <div class="time-unit">
+            <span class="time-val" id="cd-mins">--</span>
+            <span class="time-lbl">Minutes</span>
+          </div>
+          <span class="time-sep">:</span>
+          <div class="time-unit">
+            <span class="time-val" id="cd-secs">--</span>
+            <span class="time-lbl">Secondes</span>
+          </div>
+        </div>
+        <div class="countdown-caption" id="countdown-caption">avant le grand départ du 19 décembre 2026</div>
+      </div>
     </section>
-    <section class="calendar-wrap"><div class="calendar-heading"><span>LE MOIS DE DÉCEMBRE</span><span>2026</span></div><div class="calendar" id="calendar" aria-label="Calendrier de l'Avent"></div><p class="timezone">Les portes s'ouvrent chaque jour à minuit (heure de Paris).</p></section>
-    <section class="reveal" id="reveal" hidden><div class="eyebrow">LE SECRET EST RÉVÉLÉ</div><h2>Benvenuti <em>in Italia</em></h2><p>Florence · Rome · Sienne</p><div class="reveal-note">Quatre voyageurs, trois villes et une infinité de souvenirs à inventer ensemble.</div></section>
-    <section class="closing"><span class="star">✧</span><p>Quatre voyageurs. Trois destinations.<br><em>Une aventure à partager.</em></p><span class="signature">19 DÉCEMBRE 2026</span></section>
+
+    <!-- Constellation Progress -->
+    <section class="constellation-card" aria-label="Progression de la constellation">
+      <div class="constellation-header">
+        <span class="constellation-title">✧ La Constellation du Voyage</span>
+        <span class="constellation-count" id="constellation-count">Éclats de magie découverts : 0 / 18</span>
+      </div>
+      <svg id="constellation-svg" class="constellation-svg" viewBox="0 0 900 80"></svg>
+    </section>
+
+    <!-- 18 Doors Grid -->
+    <section aria-label="Les 18 portes de l'Avent">
+      <div class="section-banner">
+        <h2>Décembre 2026</h2>
+        <p>Les portes s’ouvrent chaque jour à minuit (heure de Paris) · Touchez un sceau pour révéler son énigme</p>
+      </div>
+      <div class="doors-grid" id="doors-grid"></div>
+    </section>
+
+    <!-- Grand Finale (Dec 19) -->
+    <section class="finale-wrapper" aria-label="Révélation finale du 19 décembre">
+      <div class="finale-inner" id="finale-content"></div>
+    </section>
+
+    <footer>
+      <div>Fait avec mystère, tendresse &amp; poussière d’étoiles · Quatre Voyageurs · Décembre 2026</div>
+      <div class="master-controls">
+        <button id="preview-toggle" class="master-key-btn" type="button">🗝️ Clé du Maître (Aperçu)</button>
+        <button id="reset-preview-btn" class="master-key-btn" type="button" style="display:none;">↺ Refermer les portes d’aperçu</button>
+      </div>
+    </footer>
   </main>
-  <footer>FAIT AVEC MYSTÈRE & TENDRESSE <span>✦</span></footer>
-  <div class="modal" id="modal" aria-hidden="true"><div class="modal-backdrop" data-close></div><article class="letter" role="dialog" aria-modal="true" aria-labelledby="letterTitle"><button class="close" data-close aria-label="Fermer">×</button><div class="letter-top">✦ &nbsp; UN MESSAGE POUR VOUS &nbsp; ✦</div><div class="letter-day" id="letterDay"></div><img class="letter-art" id="letterArt" src="" alt=""><h2 id="letterTitle"></h2><div class="letter-rule">✧</div><p id="letterText"></p><div class="letter-foot">QUATRE VOYAGEURS · DÉCEMBRE 2026</div></article></div>
-  <script src="script.js"></script>
-</body></html>
+
+  <!-- Illuminated Modal -->
+  <div class="modal-backdrop" id="riddle-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="parchment-modal">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Fermer">&times;</button>
+      <div class="modal-date-tag" id="modal-date">1er Décembre 2026</div>
+      <div class="modal-illustration" id="modal-icon"></div>
+      <h3 class="modal-title" id="modal-title">Le Sablier Ailé</h3>
+      <div class="modal-divider"></div>
+      <p class="modal-riddle" id="modal-text"></p>
+      <button class="stardust-action" id="modal-sparkle-btn" type="button">
+        <span>✨ Souffler de la poussière d’étoiles</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Poetic Toast -->
+  <div class="toast-banner" id="toast-banner" role="status"></div>
+
+  <script>
+    /* ==========================================================
+       1. LES 18 ÉNIGMES CALIBRÉES (ACTE I, ACTE II, ACTE III)
+       ========================================================== */
+    const CLUES = [
+      {
+        day: 1,
+        title: "Le Sablier Ailé",
+        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 8h20M14 40h20M16 8c0 10 8 12 8 16s-8 6-8 16M32 8c0 10-8 12-8 16s8 6 8 16"/><path d="M16 18c-6-4-11-3-13 1 4 2 8 2 11 0M32 18c6-4 11-3 13 1-4 2-8 2-11 0" stroke-linecap="round"/><circle cx="24" cy="34" r="2" fill="currentColor"/></svg>`,
+        text: "« Quatre voyageurs, un même horizon, et dix-huit grains d’or avant que le rideau ne se lève. Nous ne traverserons pas les océans, mais nous franchirons les siècles. »"
+      },
+      {
+        day: 2,
+        title: "La Boussole Dorée",
+        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="13" stroke-dasharray="2 3"/><polygon points="24,11 28,24 24,37 20,24"/><polygon points="24,11 28,24 24,24" fill="currentColor"/></svg>`,
+        text: "« Oubliez les neiges du Grand Nord : notre boussole pointe vers une terre baignée de lumière, là où l’hiver garde la douceur des pierres blondes et des cyprès. »"
+      },
+      {
+        day: 3,
+        title: "Le Grimoire aux Trois Couronnes",
+        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 12h11a3 3 0 0 1 3 3v23a2 2 0 0 0-2-2H10zM38 12H27a3 3 0 0 0-3 3v23a2 2 0 0 1 2-2h12z"/><path d="M17 8l2 3 2-3 2 3 2-3" stroke-linecap="round"/></svg>`,
+        text: "« Notre périple n’a pas un seul cœur, mais trois. Trois cités-reines liées par l’histoire, chacune gardienne d’un trésor différent. »"
+      },
+      {
+        day: 4,
+        title: "Le Chant des Fontaines",
+        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 34h28l-3 6H13zM16 26h16l-2 8H18z"/><path d="M24 26V12M24 12c-5 0-8 4-8 8M24 12c5 0 8 4 8 8" stroke-linecap="round"/><circle cx="33" cy="14" r="2.2" fill="currentColor"/></svg>`,
+        text: "« Dans l’une de nos escales, l’eau murmure à chaque coin de rue, jaillissant de vasques sculptées où l’on jette une pièce en fermant les yeux pour être sûr de revenir. »"
+      },
+      {
+        day: 5,
+        title: "Le Philtre Glacé",
+        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 22l7 19 7-19z"/><path d="M15 22a9 9 0 0 1 18 0z"/><path d="M24 13c2-4 6-5 8-4" stroke-linecap="round"/><circle cx="21" cy="18" r="1.3" fill="currentColor"/><circle cx="27" cy="19" r="1.3" fill="currentColor"/></svg>`,
+        text: "« Même au cœur de décembre, une potion sucrée, onctueuse et colorée s’y déguste en flânant : noisette, pistache ou stracciatella… les magiciens locaux en ont fait un art. »"
+      },
+      {
+        day: 6,
+        title: "La Langue Chantante",
+        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 34V14l18-4v20"/><circle cx="13" cy="34" r="4" fill="currentColor"/><circle cx="31" cy="30" r="4" fill="currentColor"/><path d="M8 20c3-2 5-2 8 0" stroke-linecap="round"/></svg>`,
+        text: "« Là-bas, les mots dansent comme une musique : chaque phrase finit presque toujours par une voyelle ouverte, et même un simple “bonjour” ressemble à un poème. »"
+      },
+      {
+        day: 7,
+        title: "Le Coquillage de Nacre",
+        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 26c0-10 7-16 16-16s16 6 16 16c-4 4-8 6-16 10-8-4-12-6-16-10z"/><path d="M24 36V10M24 36L14 14M24 36L34 14"/></svg>`,
+        text: "« Sur une toile célèbre conservée dans un palais aux mille galeries, une déesse naît de l’écume des vagues, portée jusqu’au rivage sur un immense coquillage. »"
+      },
+      {
+        day: 8,
+        title: "Le Pont des Orfèvres",
+        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 34h36M10 34a7 7 0 0 1 14 0M24 34a7 7 0 0 1 14 0"/><rect x="11" y="18" width="26" height="9" rx="1"/><path d="M16 18v9M24 18v9M32 18v9"/></svg>`,
+        text: "« Un vieux pont de pierre enjambe un fleuve paisible ; depuis des siècles, ses arches ne portent pas de simples maisons, mais des échoppes d’orfèvres étincelantes. »"
+      },
+      {
+        day: 9,
+        title: "La Louve et les Jumeaux",
+        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 36v-9l4-5h15l5-7 3 4-2 5v12M19 27v9M29 27v9"/><circle cx="21" cy="34" r="2.2" fill="currentColor"/><circle cx="27" cy="34" r="2.2" fill="currentColor"/></svg>`,
+        text: "« Bien avant les rois et les empereurs, une légende raconte qu’une louve veilla sur deux frères abandonnés au bord d’un fleuve, donnant naissance à une cité éternelle. »"
+      },
+      {
+        day: 10,
+        title: "Le Dôme Sans Colonnes",
+        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 38h28M12 38V28c0-9 5-15 12-17 7 2 12 8 12 17v10"/><path d="M21 11V7h6v4M24 4v3M12 28h24"/></svg>`,
+        text: "« Imaginez une coupole de briques rouges si immense qu’on la crut impossible à bâtir sans échafaudage, veillant sur une cathédrale de marbre blanc, vert et rose. »"
+      },
+      {
+        day: 11,
+        title: "L’Éventail de Terre Cuite",
+        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 22a19 19 0 0 1 34 0L24 38z"/><path d="M24 38L14 16M24 38V13M24 38l10-22"/></svg>`,
+        text: "« La troisième cité cache une place unique au monde : inclinée comme un théâtre antique, pavée de briques rouges en forme de coquillage, où résonne le galop d’une course légendaire. »"
+      },
+      {
+        day: 12,
+        title: "Le Géant de Marbre",
+        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="13" r="4"/><path d="M18 22h12l-2 11h-8zM20 33v8M28 33v8M14 24l4-2M30 22l5-5"/><path d="M10 10l2 2M36 9l2 2" stroke-linecap="round"/></svg>`,
+        text: "« Ici, un héros de marbre blanc défie un adversaire invisible, tandis qu’ailleurs, un maître peignit la voûte d’une chapelle la tête levée vers les étoiles pendant quatre ans. »"
+      },
+      {
+        day: 13,
+        title: "L’Arène des Gladiateurs",
+        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 37h32M10 37V17l14 4 14-5v21"/><path d="M14 37v-6a2 2 0 0 1 4 0v6M22 37v-6a2 2 0 0 1 4 0v6M30 37v-6a2 2 0 0 1 4 0v6"/></svg>`,
+        text: "« Un amphithéâtre colossal de pierre blonde, vieux de deux mille ans, dresse encore ses arches brisées vers le ciel comme le squelette d’un géant endormi. »"
+      },
+      {
+        day: 14,
+        title: "La Fleur de Lys Rouge",
+        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 8c-3 6-4 12 0 18 4-6 3-12 0-18z"/><path d="M24 26c-7-6-14-3-12 3 2 4 8 2 12-3zM24 26c7-6 14-3 12 3-2 4-8 2-12-3z"/><path d="M15 32h18M24 26v14"/></svg>`,
+        text: "« La cité des arts porte pour emblème une fleur de lys écarlate, et son nom même évoque l’éclosion des fleurs et le printemps éternel. »"
+      },
+      {
+        day: 15,
+        title: "Les Trois Collines d’Ocre",
+        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 36c6-10 12-10 18 0M16 36c6-12 12-12 18 0M26 36c5-9 11-9 16 0"/><path d="M36 22v6M34 25h4" stroke-linecap="round"/></svg>`,
+        text: "« Plus discrète que ses deux grandes sœurs, la troisième ville se dresse sur trois collines d’argile ocre, entourée de remparts médiévaux et de cyprès dessinant des vagues vertes. »"
+      },
+      {
+        day: 16,
+        title: "Les Trois Blasons",
+        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 10h16v13c0 8-8 14-8 14s-8-6-8-14z"/><path d="M16 22h16" /><path d="M24 10v27" stroke-dasharray="2 2"/></svg>`,
+        text: "« Trois emblèmes pour un seul voyage : la Louve antique, le Lys des artistes et la Balzane noire et blanche des cavaliers. Saurez-vous réunir les trois royaumes ? »"
+      },
+      {
+        day: 17,
+        title: "Les Valises Enchantées",
+        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><rect x="11" y="16" width="26" height="22" rx="4"/><path d="M19 16v-4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4M18 16v22M30 16v22"/><path d="M39 10l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="currentColor"/></svg>`,
+        text: "« Préparez vos plus beaux souliers pour arpenter les ruelles pavées, vos yeux pour les chefs-d’œuvre et votre appétit pour les trésors de la botte… Plus que deux nuits ! »"
+      },
+      {
+        day: 18,
+        title: "L’Aube du Départ",
+        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 34h32M15 34a9 9 0 0 1 18 0"/><path d="M24 14v5M13 19l3 3M35 19l-3 3M9 28h4M35 28h4" stroke-linecap="round"/></svg>`,
+        text: "« Demain, l’aube ouvrira la dernière porte. Les quatre voyageurs quitteront leur île pour rejoindre la péninsule des arts, des légendes et de la dolce vita. Bon voyage ! »"
+      }
+    ];
+
+    /* ==========================================================
+       2. GESTION DU TEMPS (HEURE DE PARIS) & MODE APERÇU
+       ========================================================== */
+    const urlParams = new URLSearchParams(window.location.search);
+    let previewMode = urlParams.get('preview') === '1';
+
+    function getParisDateParts() {
+      const now = new Date();
+      const fmt = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Europe/Paris',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      });
+      const [y, m, d] = fmt.format(now).split('-').map(Number);
+      return { year: y, month: m, day: d };
+    }
+
+    function isDayUnlocked(dayNum) {
+      if (previewMode) return true;
+      const p = getParisDateParts();
+      if (p.year > 2026) return true;
+      if (p.year === 2026 && p.month === 12) {
+        return p.day >= dayNum;
+      }
+      return false;
+    }
+
+    function isFinaleUnlocked() {
+      if (previewMode) return true;
+      const p = getParisDateParts();
+      if (p.year > 2026) return true;
+      if (p.year === 2026 && p.month === 12 && p.day >= 19) return true;
+      return false;
+    }
+
+    function getStorageKey() {
+      return previewMode ? 'qv_2026_opened_preview' : 'qv_2026_opened_real';
+    }
+
+    function getOpenedSet() {
+      try {
+        const raw = localStorage.getItem(getStorageKey());
+        return new Set(raw ? JSON.parse(raw) : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveOpenedSet(set) {
+      try {
+        localStorage.setItem(getStorageKey(), JSON.stringify([...set]));
+      } catch (e) {}
+    }
+
+    /* ==========================================================
+       3. BOÎTE À MUSIQUE CÉLESTE (WEB AUDIO API - FA LYDIEN)
+       ========================================================== */
+    class CelestialMusicBox {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.timer = null;
+        this.step = 0;
+        // Gamme de Fa Lydien cristalline (F4, G4, A4, B4, C5, D5, E5, F5, G5)
+        this.notes = [349.23, 392.00, 440.00, 493.88, 523.25, 587.33, 659.25, 698.46, 783.99];
+        this.melody = [0, 2, 4, 6, 7, 6, 4, 3, 2, 4, 5, 7, 8, 7, 4, 2];
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playBell(freq, duration = 2.4, volume = 0.055, delay = 0) {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime + delay;
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc1.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        const subGain = this.ctx.createGain();
+        subGain.gain.setValueAtTime(0.18, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc1.connect(gain);
+        osc2.connect(subGain);
+        subGain.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + duration + 0.05);
+        osc2.stop(now + duration + 0.05);
+      }
+
+      toggle() {
+        this.init();
+        if (this.isPlaying) {
+          this.isPlaying = false;
+          clearInterval(this.timer);
+          return false;
+        } else {
+          this.isPlaying = true;
+          this.tick();
+          this.timer = setInterval(() => this.tick(), 680);
+          return true;
+        }
+      }
+
+      tick() {
+        if (!this.isPlaying) return;
+        const idx = this.melody[this.step % this.melody.length];
+        this.playBell(this.notes[idx], 2.8, 0.05);
+        if (this.step % 4 === 0) {
+          this.playBell(this.notes[0] / 2, 3.6, 0.035);
+        }
+        this.step++;
+      }
+
+      playHarpGlissando() {
+        if (!this.ctx || this.ctx.state !== 'running') return;
+        [0, 2, 4, 6, 7, 8].forEach((nIdx, i) => {
+          this.playBell(this.notes[nIdx], 2.2, 0.06, i * 0.07);
+        });
+      }
+
+      playChime() {
+        if (!this.ctx || this.ctx.state !== 'running') return;
+        const f = this.notes[Math.floor(Math.random() * this.notes.length)];
+        this.playBell(f * 2, 1.1, 0.022);
+      }
+    }
+
+    const musicBox = new CelestialMusicBox();
+    const audioBtn = document.getElementById('audio-toggle');
+    const audioLabel = document.getElementById('audio-label');
+    const audioIcon = document.getElementById('audio-icon');
+
+    audioBtn.addEventListener('click', () => {
+      const playing = musicBox.toggle();
+      audioBtn.classList.toggle('active', playing);
+      audioLabel.textContent = playing ? 'Musique féérique activée' : 'Activer la musique féérique';
+      audioIcon.textContent = playing ? '✨' : '🎵';
+      if (playing) musicBox.playHarpGlissando();
+    });
+
+    /* ==========================================================
+       4. CIEL ÉTOILÉ, BAGUETTE MAGIQUE & LANTERNES À VŒUX
+       ========================================================== */
+    const canvas = document.getElementById('sky-canvas');
+    const ctx = canvas.getContext('2d');
+    let W = (canvas.width = window.innerWidth);
+    let H = (canvas.height = window.innerHeight);
+
+    window.addEventListener('resize', () => {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    });
+
+    const stars = Array.from({ length: 170 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.8 + 0.4,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.015 + Math.random() * 0.03,
+      hue: Math.random() > 0.78 ? '#a78bfa' : Math.random() > 0.55 ? '#5eead4' : '#fde68a'
+    }));
+
+    const sparkles = [];
+    const lanterns = [];
+    const shootingStars = [];
+
+    function spawnSparkles(x, y, count = 24) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.8 + Math.random() * 4.2;
+        sparkles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.8,
+          size: 1.5 + Math.random() * 3,
+          alpha: 1,
+          decay: 0.014 + Math.random() * 0.02,
+          color: Math.random() > 0.35 ? '#f6d379' : '#5eead4'
+        });
+      }
+    }
+
+    function spawnLantern(x, y) {
+      lanterns.push({
+        x,
+        y,
+        vy: -(0.55 + Math.random() * 0.55),
+        wobble: Math.random() * Math.PI * 2,
+        scale: 0.75 + Math.random() * 0.45,
+        alpha: 0.95
+      });
+    }
+
+    let lastTrail = 0;
+    window.addEventListener('pointermove', (e) => {
+      const now = performance.now();
+      if (now - lastTrail > 28) {
+        lastTrail = now;
+        sparkles.push({
+          x: e.clientX,
+          y: e.clientY,
+          vx: (Math.random() - 0.5) * 0.9,
+          vy: -0.4 - Math.random() * 0.8,
+          size: 1.4 + Math.random() * 2.2,
+          alpha: 0.9,
+          decay: 0.024,
+          color: Math.random() > 0.3 ? '#f6d379' : '#c4b5fd'
+        });
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('button') && !e.target.closest('.door-card') && !e.target.closest('.parchment-modal')) {
+        spawnLantern(e.clientX, e.clientY);
+        spawnSparkles(e.clientX, e.clientY, 10);
+        musicBox.playChime();
+      }
+    });
+
+    function renderSky() {
+      ctx.clearRect(0, 0, W, H);
+
+      // Stars
+      for (const s of stars) {
+        s.phase += s.speed;
+        const a = 0.35 + 0.65 * Math.abs(Math.sin(s.phase));
+        ctx.globalAlpha = a;
+        ctx.fillStyle = s.hue;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Occasional shooting star
+      if (Math.random() < 0.004 && shootingStars.length < 2) {
+        shootingStars.push({
+          x: Math.random() * W * 0.8,
+          y: Math.random() * H * 0.35,
+          vx: 7 + Math.random() * 5,
+          vy: 3 + Math.random() * 2.5,
+          alpha: 1
+        });
+      }
+
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const st = shootingStars[i];
+        st.x += st.vx;
+        st.y += st.vy;
+        st.alpha -= 0.018;
+        if (st.alpha <= 0) {
+          shootingStars.splice(i, 1);
+          continue;
+        }
+        const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 8, st.y - st.vy * 8);
+        grad.addColorStop(0, `rgba(254, 246, 216, ${st.alpha})`);
+        grad.addColorStop(1, 'rgba(246, 211, 121, 0)');
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(st.x, st.y);
+        ctx.lineTo(st.x - st.vx * 8, st.y - st.vy * 8);
+        ctx.stroke();
+      }
+
+      // Wish Lanterns
+      for (let i = lanterns.length - 1; i >= 0; i--) {
+        const l = lanterns[i];
+        l.wobble += 0.025;
+        l.x += Math.sin(l.wobble) * 0.45;
+        l.y += l.vy;
+        if (l.y < -60) {
+          lanterns.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.translate(l.x, l.y);
+        ctx.scale(l.scale, l.scale);
+        const halo = ctx.createRadialGradient(0, 0, 2, 0, 0, 26);
+        halo.addColorStop(0, 'rgba(253, 224, 71, 0.55)');
+        halo.addColorStop(1, 'rgba(245, 158, 11, 0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(0, 0, 26, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.roundRect(-8, -11, 16, 21, 4);
+        ctx.fill();
+        ctx.fillStyle = '#fffbeb';
+        ctx.beginPath();
+        ctx.arc(0, 2, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Sparkles
+      for (let i = sparkles.length - 1; i >= 0; i--) {
+        const p = sparkles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.03;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) {
+          sparkles.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(renderSky);
+    }
+    renderSky();
+
+    /* ==========================================================
+       5. COMPTE À REBOURS VERS LE 19 DÉCEMBRE 2026 (PARIS)
+       ========================================================== */
+    function updateCountdown() {
+      // 19 décembre 2026 à 00:00 heure de Paris (UTC+1 en hiver)
+      const target = new Date('2026-12-19T00:00:00+01:00').getTime();
+      const now = Date.now();
+      const diff = target - now;
+
+      const dEl = document.getElementById('cd-days');
+      const hEl = document.getElementById('cd-hours');
+      const mEl = document.getElementById('cd-mins');
+      const sEl = document.getElementById('cd-secs');
+      const capEl = document.getElementById('countdown-caption');
+
+      if (diff <= 0) {
+        dEl.textContent = '00';
+        hEl.textContent = '00';
+        mEl.textContent = '00';
+        sEl.textContent = '00';
+        capEl.textContent = 'Le grand jour est arrivé !';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      dEl.textContent = String(days).padStart(2, '0');
+      hEl.textContent = String(hours).padStart(2, '0');
+      mEl.textContent = String(mins).padStart(2, '0');
+      sEl.textContent = String(secs).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ==========================================================
+       6. RENDU DE LA CONSTELLATION, DES 18 PORTES & DU FINAL
+       ========================================================== */
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      el.textContent = msg;
+      el.classList.add('visible');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.remove('visible'), 3600);
+    }
+
+    function renderConstellation(openedSet) {
+      const svg = document.getElementById('constellation-svg');
+      const countEl = document.getElementById('constellation-count');
+      countEl.textContent = `Éclats de magie découverts : ${openedSet.size} / 18`;
+
+      const points = [];
+      for (let i = 0; i < 18; i++) {
+        const x = 35 + (830 / 17) * i;
+        const y = 40 + Math.sin(i * 0.72) * 18 + (i % 2 === 0 ? -4 : 4);
+        points.push({ x, y, day: i + 1 });
+      }
+
+      let lines = '';
+      for (let i = 0; i < points.length - 1; i++) {
+        const active = openedSet.has(points[i].day) && openedSet.has(points[i + 1].day);
+        lines += `<line x1="${points[i].x}" y1="${points[i].y}" x2="${points[i + 1].x}" y2="${points[i + 1].y}"
+          stroke="${active ? '#f6d379' : 'rgba(246, 211, 121, 0.2)'}"
+          stroke-width="${active ? '2' : '1'}"
+          ${active ? '' : 'stroke-dasharray="3 3"'} />`;
+      }
+
+      let nodes = '';
+      for (const pt of points) {
+        const lit = openedSet.has(pt.day);
+        nodes += `
+          <g>
+            ${lit ? `<circle cx="${pt.x}" cy="${pt.y}" r="9" fill="rgba(246, 211, 121, 0.25)" />` : ''}
+            <circle cx="${pt.x}" cy="${pt.y}" r="${lit ? '4.5' : '2.8'}"
+              fill="${lit ? '#fef6d8' : 'rgba(246, 211, 121, 0.35)'}" />
+            <text x="${pt.x}" y="${pt.y + 18}" text-anchor="middle" font-size="9"
+              fill="${lit ? '#f6d379' : 'rgba(254, 246, 216, 0.42)'}">${pt.day}</text>
+          </g>`;
+      }
+
+      svg.innerHTML = lines + nodes;
+    }
+
+    function openRiddleModal(clue, triggerEl) {
+      const modal = document.getElementById('riddle-modal');
+      document.getElementById('modal-date').textContent = `${clue.day}${clue.day === 1 ? 'er' : ''} Décembre 2026`;
+      document.getElementById('modal-icon').innerHTML = clue.icon;
+      document.getElementById('modal-title').textContent = clue.title;
+      document.getElementById('modal-text').textContent = clue.text;
+
+      modal.classList.add('open');
+      musicBox.playHarpGlissando();
+
+      if (triggerEl) {
+        const rect = triggerEl.getBoundingClientRect();
+        spawnSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 34);
+      } else {
+        spawnSparkles(W / 2, H / 2, 34);
+      }
+    }
+
+    function renderDoors() {
+      const grid = document.getElementById('doors-grid');
+      const openedSet = getOpenedSet();
+      grid.innerHTML = '';
+
+      CLUES.forEach((clue) => {
+        const unlocked = isDayUnlocked(clue.day);
+        const isOpened = openedSet.has(clue.day);
+
+        const slot = document.createElement('div');
+        slot.className = 'door-slot';
+
+        const card = document.createElement('div');
+        let stateClass = 'locked';
+        if (unlocked && isOpened) stateClass = 'opened';
+        else if (unlocked) stateClass = 'available';
+
+        card.className = `door-card ${stateClass}`;
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-label', `${clue.day} décembre`);
+
+        let centerContent = '';
+        let footerLabel = '';
+
+        if (!unlocked) {
+          centerContent = `
+            <div class="door-emblem" style="opacity:0.55;">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="5" y="11" width="14" height="10" rx="2"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+              </svg>
+            </div>`;
+          footerLabel = `Scellée jusqu'au ${clue.day} déc.`;
+        } else if (!isOpened) {
+          centerContent = `<div class="wax-seal">✦</div>`;
+          footerLabel = `Briser le sceau`;
+        } else {
+          centerContent = `<div class="door-emblem">${clue.icon}</div>`;
+          footerLabel = clue.title;
+        }
+
+        card.innerHTML = `
+          <div class="door-arch">
+            <div>
+              <div class="door-day">${clue.day}</div>
+              <div class="door-month">Décembre</div>
+            </div>
+            ${centerContent}
+            <div class="door-status-label">${footerLabel}</div>
+          </div>
+        `;
+
+        card.addEventListener('mouseenter', () => {
+          if (unlocked) musicBox.playChime();
+        });
+
+        const handleOpen = () => {
+          if (!unlocked) {
+            card.classList.remove('shake');
+            void card.offsetWidth;
+            card.classList.add('shake');
+            showToast(`✨ Patience, voyageur… Cette porte est protégée par les étoiles jusqu’au ${clue.day} décembre à minuit.`);
+            return;
+          }
+          const currentOpened = getOpenedSet();
+          if (!currentOpened.has(clue.day)) {
+            currentOpened.add(clue.day);
+            saveOpenedSet(currentOpened);
+            renderDoors();
+          }
+          openRiddleModal(clue, card);
+        };
+
+        card.addEventListener('click', handleOpen);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleOpen();
+          }
+        });
+
+        slot.appendChild(card);
+        grid.appendChild(slot);
+      });
+
+      renderConstellation(openedSet);
+      renderFinale();
+    }
+
+    function renderFinale() {
+      const finaleEl = document.getElementById('finale-content');
+      if (!isFinaleUnlocked()) {
+        finaleEl.innerHTML = `
+          <div class="finale-locked">
+            <span class="finale-badge">✦ 19 Décembre 2026 · Minuit ✦</span>
+            <h3>Le Grand Secret Reste Scellé</h3>
+            <p>
+              Lorsque les dix-huit étoiles de la constellation brilleront ensemble et que sonnera minuit le 19 décembre, ce parchemin révélera enfin la destination des quatre voyageurs…
+            </p>
+          </div>
+        `;
+      } else {
+        finaleEl.innerHTML = `
+          <div class="finale-unlocked">
+            <span class="finale-badge">✦ Le Secret est Révélé · 19 Décembre 2026 ✦</span>
+            <h3>Benvenuti in Italia</h3>
+            <div class="finale-cities">Florence · Rome · Sienne</div>
+            <p class="finale-message">
+              « Quatre voyageurs, trois cités éternelles et une infinité de souvenirs merveilleux à inventer ensemble. Préparez vos valises, l’aventure commence aujourd’hui ! »
+            </p>
+            <button type="button" class="magic-btn active" id="finale-celebrate-btn">
+              <span>🎆 Lancer une pluie d’étoiles et de lanternes</span>
+            </button>
+          </div>
+        `;
+        const celebBtn = document.getElementById('finale-celebrate-btn');
+        if (celebBtn) {
+          celebBtn.addEventListener('click', () => {
+            musicBox.playHarpGlissando();
+            for (let i = 0; i < 7; i++) {
+              setTimeout(() => {
+                spawnSparkles(W * (0.2 + Math.random() * 0.6), H * (0.25 + Math.random() * 0.45), 32);
+                spawnLantern(W * (0.15 + Math.random() * 0.7), H * 0.85);
+              }, i * 240);
+            }
+          });
+        }
+      }
+    }
+
+    /* ==========================================================
+       7. MODALE & CLÉ DU MAÎTRE (APERÇU)
+       ========================================================== */
+    const modal = document.getElementById('riddle-modal');
+    document.getElementById('modal-close').addEventListener('click', () => {
+      modal.classList.remove('open');
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') modal.classList.remove('open');
+    });
+
+    document.getElementById('modal-sparkle-btn').addEventListener('click', (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      spawnSparkles(rect.left + rect.width / 2, rect.top, 40);
+      musicBox.playHarpGlissando();
+    });
+
+    const previewBtn = document.getElementById('preview-toggle');
+    const resetPreviewBtn = document.getElementById('reset-preview-btn');
+
+    function syncPreviewUI() {
+      previewBtn.classList.toggle('active', previewMode);
+      previewBtn.textContent = previewMode
+        ? '🗝️ Mode Aperçu Actif (Tout déverrouillé)'
+        : '🗝️ Clé du Maître (Aperçu)';
+      resetPreviewBtn.style.display = previewMode ? 'inline-block' : 'none';
+    }
+
+    previewBtn.addEventListener('click', () => {
+      previewMode = !previewMode;
+      syncPreviewUI();
+      renderDoors();
+      showToast(previewMode
+        ? '🗝️ Clé du Maître activée : toutes les portes et le final sont accessibles en aperçu.'
+        : '🔒 Verrouillage calendaire rétabli selon l’heure de Paris.');
+    });
+
+    resetPreviewBtn.addEventListener('click', () => {
+      localStorage.removeItem('qv_2026_opened_preview');
+      renderDoors();
+      showToast('↺ Les portes d’aperçu ont été refermées.');
+    });
+
+    syncPreviewUI();
+    renderDoors();
+  </script>
+</body>
+</html>
