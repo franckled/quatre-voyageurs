@@ -9,3 +9,18 @@
 .letter-art{display:block;width: min(190px,65%);aspect-ratio:1;object-fit:cover;margin:18px auto 10px;border-radius:22px;border:3px solid #fff9e8;box-shadow:0 9px 28px #5a416455;animation:artReveal .7s ease both}
 .letter-day{margin-top:16px}
 @media(max-width:540px){.door{min-height:125px}.door-art{width:62px;height:62px}.door .num{font-size:25px}.letter-art{width:min(165px,65%)}}
+
+/* Accueil : portail enchanté, décor immersif et féérique */
+.hero-enchanted{position:relative;isolation:isolate;min-height:650px;margin:0 auto 34px;padding:0;display:grid;place-items:center;overflow:hidden;border:1px solid #ffe6b755;border-radius:34px;background:radial-gradient(ellipse at 50% 42%,#443a83 0,transparent 58%),linear-gradient(145deg,#10152f,#28204f 55%,#143c50);box-shadow:0 25px 85px #08071f88,0 0 55px #a88aff22}
+.hero-enchanted:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#11152d66,#15152b22 48%,#15152b66),linear-gradient(0deg,#17152e 0%,transparent 42%,#11152d44 100%)}
+.hero-art{position:absolute;inset:0;z-index:-2;background-image:url('assets/hero-portal.png');background-position:center;background-size:cover;opacity:.94;animation:portalBreath 14s ease-in-out infinite alternate;transform:scale(1.015)}
+@keyframes portalBreath{from{transform:scale(1.015);filter:saturate(1)}to{transform:scale(1.07);filter:saturate(1.2) brightness(1.08)}}
+.hero-content{width:min(720px,94%);padding:62px 30px 54px;text-align:center;border-radius:28px;background:radial-gradient(ellipse at center,#17152ebd 0%,#17152e85 60%,transparent 100%);text-shadow:0 2px 18px #09071f}
+.hero-enchanted .eyebrow{font-size:10px;letter-spacing:.22em;color:#ffe7a9}.tiny-star{color:#ffd9f2;font-size:17px;padding:0 7px;text-shadow:0 0 14px #ffb5e8}
+.hero-enchanted h1{font-size:clamp(58px,10vw,106px);margin:26px 0 4px;text-shadow:0 4px 35px #0a082c,0 0 32px #c7a6ff44}
+.hero-enchanted .subtitle{font-size:clamp(25px,4vw,34px);color:#ffe8cf;margin:12px 0 23px}
+.hero-enchanted .intro{font-size:clamp(19px,2.4vw,23px);line-height:1.55;color:#fff4ed;margin:25px 0 23px}
+.hero-enchanted .countdown{display:inline-flex;margin-top:8px;padding:10px 20px;border:1px solid #ffe3a877;border-radius:40px;background:#17152e88;box-shadow:0 0 28px #ffce7730;backdrop-filter:blur(8px)}
+.hero-enchanted .countdown #countNumber{font-size:39px;color:#ffe5a0}.hero-whisper{margin-top:24px;color:#f9d8ee;font:italic 18px 'Cormorant Garamond',serif;letter-spacing:.04em}.hero-whisper span{color:#ffe39a;text-shadow:0 0 16px #ffe39a}
+.hero-sparkle{position:absolute;color:#fff2b8;text-shadow:0 0 12px #fff,0 0 28px #ffda80;pointer-events:none;animation:floatSparkle 4s ease-in-out infinite}.sparkle-one{left:10%;top:20%;font-size:28px}.sparkle-two{right:11%;top:29%;font-size:21px;animation-delay:1.2s}.sparkle-three{right:22%;bottom:17%;font-size:31px;animation-delay:2.1s}@keyframes floatSparkle{0%,100%{transform:translateY(0) scale(.8);opacity:.55}50%{transform:translateY(-13px) scale(1.25);opacity:1}}
+@media(max-width:600px){.hero-enchanted{min-height:590px;border-radius:23px}.hero-art{background-position:34% center}.hero-content{padding:48px 16px 42px;width:100%;background:radial-gradient(ellipse at center,#17152ed9 0%,#17152e9c 66%,transparent 100%)}.hero-enchanted .eyebrow{font-size:8px;letter-spacing:.13em}.hero-enchanted .intro{font-size:19px}.hero-whisper{font-size:16px}.sparkle-one{left:5%;top:12%}.sparkle-two{right:6%;top:19%}}
