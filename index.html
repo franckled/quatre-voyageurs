@@ -517,8 +517,27 @@
       transition: transform 0.35s ease;
     }
 
-    .door-card:hover .door-emblem {
-      transform: scale(1.12);
+    .door-painting {
+      width: 100%;
+      max-width: 124px;
+      height: 74px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid rgba(246, 211, 121, 0.72);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55), inset 0 0 10px rgba(254, 246, 216, 0.2);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .door-painting svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .door-card:hover .door-emblem,
+    .door-card:hover .door-painting {
+      transform: scale(1.06);
     }
 
     /* Wax Seal for Available Doors */
@@ -709,17 +728,38 @@
     }
 
     .modal-illustration {
-      width: 84px;
-      height: 84px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(229, 184, 75, 0.25), rgba(229, 184, 75, 0.05));
-      border: 1.5px solid rgba(200, 148, 40, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #8c5d12;
-      animation: floatGentle 4s ease-in-out infinite;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 320 / 190;
+      margin: 0 auto 18px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2.5px solid var(--gold-500);
+      box-shadow: 0 14px 32px rgba(58, 36, 9, 0.32), 0 0 0 4px rgba(229, 184, 75, 0.22);
+      background: #090d26;
+      animation: floatGentle 5s ease-in-out infinite;
+    }
+
+    .modal-illustration svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .finale-triptych {
+      width: 100%;
+      max-width: 660px;
+      margin: 0 auto 22px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(246, 211, 121, 0.65);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .finale-triptych svg {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     @keyframes floatGentle {
@@ -1045,109 +1085,677 @@
       {
         day: 1,
         title: "Le Sablier Ailé",
-        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 8h20M14 40h20M16 8c0 10 8 12 8 16s-8 6-8 16M32 8c0 10-8 12-8 16s8 6 8 16"/><path d="M16 18c-6-4-11-3-13 1 4 2 8 2 11 0M32 18c6-4 11-3 13 1-4 2-8 2-11 0" stroke-linecap="round"/><circle cx="24" cy="34" r="2" fill="currentColor"/></svg>`,
+        icon: `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="s1_bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1033"/><stop offset="55%" stop-color="#1e1b5e"/><stop offset="100%" stop-color="#3b2667"/>
+    </linearGradient>
+    <radialGradient id="s1_glow" cx="50%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.75"/><stop offset="60%" stop-color="#f59e0b" stop-opacity="0.2"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s1_gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="s1_wing" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fffbeb"/><stop offset="100%" stop-color="#fcd34d"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="190" fill="url(#s1_bg)"/>
+  <circle cx="160" cy="92" r="82" fill="url(#s1_glow)"/>
+  <g fill="#fef9c3" opacity="0.85">
+    <circle cx="42" cy="30" r="1.5"/><circle cx="88" cy="22" r="2"/><circle cx="240" cy="28" r="1.8"/><circle cx="282" cy="45" r="1.4"/>
+    <circle cx="55" cy="145" r="1.6"/><circle cx="268" cy="148" r="2"/><circle cx="115" cy="42" r="1.2"/><circle cx="208" cy="40" r="1.3"/>
+  </g>
+  <!-- 4 Traveler Stars orbiting -->
+  <path d="M126 68 l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fef08a"/>
+  <path d="M194 64 l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#5eead4"/>
+  <path d="M118 122 l1.8 4 4 1.8-4 1.8-1.8 4-1.8-4-4-1.8 4-1.8z" fill="#c4b5fd"/>
+  <path d="M202 120 l1.8 4 4 1.8-4 1.8-1.8 4-1.8-4-4-1.8 4-1.8z" fill="#fde047"/>
+  <!-- Wings -->
+  <path d="M142 84 C112 52, 68 48, 44 64 C66 72, 86 78, 108 86 C82 84, 62 88, 52 98 C78 100, 108 98, 140 94 Z" fill="url(#s1_wing)" opacity="0.92"/>
+  <path d="M178 84 C208 52, 252 48, 276 64 C254 72, 234 78, 212 86 C238 84, 258 88, 268 98 C242 100, 212 98, 180 94 Z" fill="url(#s1_wing)" opacity="0.92"/>
+  <!-- Hourglass Glass -->
+  <path d="M136 46 C136 74, 156 84, 156 95 C156 106, 136 116, 136 144 L184 144 C184 116, 164 106, 164 95 C164 84, 184 74, 184 46 Z" fill="rgba(224,242,254,0.22)" stroke="#fde68a" stroke-width="1.8"/>
+  <!-- Golden Sand -->
+  <path d="M143 66 Q160 72 177 66 C173 79, 162 86, 160 93 C158 86, 147 79, 143 66 Z" fill="#fbbf24"/>
+  <line x1="160" y1="93" x2="160" y2="132" stroke="#fef08a" stroke-width="2" stroke-dasharray="2 2"/>
+  <path d="M140 142 C145 127, 175 127, 180 142 Z" fill="#f59e0b"/>
+  <!-- Ornate Caps & Pillars -->
+  <rect x="128" y="40" width="64" height="7" rx="3.5" fill="url(#s1_gold)"/>
+  <rect x="128" y="143" width="64" height="7" rx="3.5" fill="url(#s1_gold)"/>
+  <line x1="133" y1="47" x2="133" y2="143" stroke="url(#s1_gold)" stroke-width="2.5"/>
+  <line x1="187" y1="47" x2="187" y2="143" stroke="url(#s1_gold)" stroke-width="2.5"/>
+  <!-- Ground Stardust -->
+  <ellipse cx="160" cy="166" rx="75" ry="9" fill="url(#s1_glow)"/>
+</svg>`,
         text: "« Quatre voyageurs, un même horizon, et dix-huit grains d’or avant que le rideau ne se lève. Nous ne traverserons pas les océans, mais nous franchirons les siècles. »"
       },
       {
         day: 2,
         title: "La Boussole Dorée",
-        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="13" stroke-dasharray="2 3"/><polygon points="24,11 28,24 24,37 20,24"/><polygon points="24,11 28,24 24,24" fill="currentColor"/></svg>`,
+        icon: `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="s2_sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2e1a47"/><stop offset="45%" stop-color="#b45309"/><stop offset="80%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <radialGradient id="s2_sun" cx="72%" cy="48%" r="35%">
+      <stop offset="0%" stop-color="#fffbeb"/><stop offset="50%" stop-color="#fcd34d" stop-opacity="0.7"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s2_brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/><stop offset="55%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="190" fill="url(#s2_sky)"/>
+  <circle cx="230" cy="88" r="68" fill="url(#s2_sun)"/>
+  <circle cx="230" cy="88" r="20" fill="#fffbeb" opacity="0.9"/>
+  <!-- Distant Hills & Cypresses -->
+  <path d="M0 130 Q80 96 175 124 T320 112 L320 190 L0 190 Z" fill="#92400e" opacity="0.65"/>
+  <path d="M0 144 Q115 118 220 140 T320 130 L320 190 L0 190 Z" fill="#451a03"/>
+  <!-- Cypress silhouettes -->
+  <path d="M245 128 Q249 92 252 128 Z M260 125 Q264 85 268 125 Z M276 128 Q279 98 282 128 Z" fill="#143627"/>
+  <!-- Golden Compass in Foreground -->
+  <circle cx="122" cy="112" r="52" fill="url(#s2_brass)" stroke="#fef3c7" stroke-width="2"/>
+  <circle cx="122" cy="112" r="43" fill="#1e1b4b" stroke="#fbbf24" stroke-width="1.2"/>
+  <circle cx="122" cy="112" r="35" fill="none" stroke="#fde68a" stroke-width="0.7" stroke-dasharray="2 3"/>
+  <!-- Compass Rose -->
+  <polygon points="122,74 128,106 160,112 128,118 122,150 116,118 84,112 116,106" fill="#fde68a" opacity="0.4"/>
+  <!-- Needle pointing SE toward the sun -->
+  <g transform="rotate(128 122 112)">
+    <polygon points="122,76 129,112 122,112" fill="#ef4444"/>
+    <polygon points="122,76 115,112 122,112" fill="#fca5a5"/>
+    <polygon points="122,148 129,112 122,112" fill="#e2e8f0"/>
+    <polygon points="122,148 115,112 122,112" fill="#94a3b8"/>
+  </g>
+  <circle cx="122" cy="112" r="5" fill="url(#s2_brass)"/>
+</svg>`,
         text: "« Oubliez les neiges du Grand Nord : notre boussole pointe vers une terre baignée de lumière, là où l’hiver garde la douceur des pierres blondes et des cyprès. »"
       },
       {
         day: 3,
         title: "Le Grimoire aux Trois Couronnes",
-        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 12h11a3 3 0 0 1 3 3v23a2 2 0 0 0-2-2H10zM38 12H27a3 3 0 0 0-3 3v23a2 2 0 0 1 2-2h12z"/><path d="M17 8l2 3 2-3 2 3 2-3" stroke-linecap="round"/></svg>`,
+        icon: `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="s3_bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#090d26"/><stop offset="100%" stop-color="#1e1645"/>
+    </linearGradient>
+    <radialGradient id="s3_beam" cx="50%" cy="62%" r="52%">
+      <stop offset="0%" stop-color="#5eead4" stop-opacity="0.45"/><stop offset="55%" stop-color="#fde68a" stop-opacity="0.22"/><stop offset="100%" stop-color="#090d26" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s3_crown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="190" fill="url(#s3_bg)"/>
+  <ellipse cx="160" cy="110" rx="125" ry="75" fill="url(#s3_beam)"/>
+  <!-- Open Illuminated Grimoire -->
+  <path d="M68 148 L160 158 L252 148 L244 156 L160 166 L76 156 Z" fill="#78350f"/>
+  <path d="M74 144 Q118 130 160 146 Q202 130 246 144 L238 116 Q198 104 160 120 Q122 104 82 116 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <line x1="160" y1="120" x2="160" y2="148" stroke="#b45309" stroke-width="1.5"/>
+  <!-- Three Floating Crowns -->
+  <!-- Left Crown (Ruby) -->
+  <g transform="translate(86, 62) rotate(-10)">
+    <path d="M-22 16 L-26 -6 L-11 6 L0 -12 L11 6 L26 -6 L22 16 Z" fill="url(#s3_crown)" stroke="#fef9c3" stroke-width="1"/>
+    <circle cx="0" cy="7" r="3" fill="#e11d48"/>
+  </g>
+  <!-- Center Crown (Emerald - higher) -->
+  <g transform="translate(160, 44)">
+    <path d="M-26 18 L-30 -8 L-13 6 L0 -15 L13 6 L30 -8 L26 18 Z" fill="url(#s3_crown)" stroke="#fef9c3" stroke-width="1.2"/>
+    <circle cx="0" cy="8" r="3.5" fill="#10b981"/>
+    <circle cx="-13" cy="10" r="2" fill="#fef08a"/><circle cx="13" cy="10" r="2" fill="#fef08a"/>
+  </g>
+  <!-- Right Crown (Sapphire) -->
+  <g transform="translate(234, 62) rotate(10)">
+    <path d="M-22 16 L-26 -6 L-11 6 L0 -12 L11 6 L26 -6 L22 16 Z" fill="url(#s3_crown)" stroke="#fef9c3" stroke-width="1"/>
+    <circle cx="0" cy="7" r="3" fill="#3b82f6"/>
+  </g>
+  <!-- Magic Sparkles -->
+  <g fill="#fef08a">
+    <circle cx="122" cy="92" r="2"/><circle cx="160" cy="88" r="2.5"/><circle cx="198" cy="94" r="2"/>
+    <circle cx="140" cy="104" r="1.5"/><circle cx="182" cy="102" r="1.5"/>
+  </g>
+</svg>`,
         text: "« Notre périple n’a pas un seul cœur, mais trois. Trois cités-reines liées par l’histoire, chacune gardienne d’un trésor différent. »"
       },
       {
         day: 4,
         title: "Le Chant des Fontaines",
-        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 34h28l-3 6H13zM16 26h16l-2 8H18z"/><path d="M24 26V12M24 12c-5 0-8 4-8 8M24 12c5 0 8 4 8 8" stroke-linecap="round"/><circle cx="33" cy="14" r="2.2" fill="currentColor"/></svg>`,
+        icon: `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="s4_sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#071329"/><stop offset="100%" stop-color="#13315c"/>
+    </linearGradient>
+    <linearGradient id="s4_water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2dd4bf"/><stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="190" fill="url(#s4_sky)"/>
+  <!-- Full Pearl Moon -->
+  <circle cx="254" cy="44" r="22" fill="#fef9c3" opacity="0.92"/>
+  <circle cx="254" cy="44" r="34" fill="#fef9c3" opacity="0.16"/>
+  <!-- Baroque Marble Facade & Basin -->
+  <rect x="65" y="48" width="190" height="84" rx="8" fill="#cbd5e1" opacity="0.22"/>
+  <path d="M115 128 C115 92, 205 92, 205 128 Z" fill="#e2e8f0" opacity="0.7"/>
+  <!-- Cascading Water Arcs -->
+  <path d="M160 88 C130 88, 102 115, 92 146" fill="none" stroke="#99f6e4" stroke-width="3" stroke-linecap="round"/>
+  <path d="M160 88 C190 88, 218 115, 228 146" fill="none" stroke="#99f6e4" stroke-width="3" stroke-linecap="round"/>
+  <path d="M160 82 C142 72, 124 98, 118 146" fill="none" stroke="#ccfbf1" stroke-width="2" stroke-dasharray="4 3"/>
+  <path d="M160 82 C178 72, 196 98, 202 146" fill="none" stroke="#ccfbf1" stroke-width="2" stroke-dasharray="4 3"/>
+  <!-- Turquoise Pool -->
+  <ellipse cx="160" cy="154" rx="128" ry="24" fill="url(#s4_water)" stroke="#e2e8f0" stroke-width="3"/>
+  <!-- Ripples & Flying Gold Coin -->
+  <ellipse cx="160" cy="154" rx="46" ry="8" fill="none" stroke="#fef08a" stroke-width="1.3" opacity="0.85"/>
+  <ellipse cx="160" cy="154" rx="24" ry="4" fill="none" stroke="#fffbeb" stroke-width="1.5"/>
+  <path d="M95 96 Q132 76 156 126" fill="none" stroke="#fde047" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <circle cx="157" cy="128" r="6.5" fill="#fbbf24" stroke="#fef9c3" stroke-width="1.5"/>
+</svg>`,
         text: "« Dans l’une de nos escales, l’eau murmure à chaque coin de rue, jaillissant de vasques sculptées où l’on jette une pièce en fermant les yeux pour être sûr de revenir. »"
       },
       {
         day: 5,
         title: "Le Philtre Glacé",
-        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 22l7 19 7-19z"/><path d="M15 22a9 9 0 0 1 18 0z"/><path d="M24 13c2-4 6-5 8-4" stroke-linecap="round"/><circle cx="21" cy="18" r="1.3" fill="currentColor"/><circle cx="27" cy="19" r="1.3" fill="currentColor"/></svg>`,
+        icon: `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="s5_bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#311042"/>
+    </linearGradient>
+    <radialGradient id="s5_halo" cx="50%" cy="48%" r="45%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.35"/><stop offset="100%" stop-color="#311042" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="190" fill="url(#s5_bg)"/>
+  <circle cx="160" cy="95" r="85" fill="url(#s5_halo)"/>
+  <!-- Festive Fairy Lights Garland -->
+  <path d="M0 24 Q80 48 160 28 T320 24" fill="none" stroke="#fbbf24" stroke-width="1.2" opacity="0.6"/>
+  <circle cx="45" cy="34" r="3.5" fill="#fde047"/><circle cx="110" cy="35" r="3.5" fill="#5eead4"/>
+  <circle cx="210" cy="34" r="3.5" fill="#f472b6"/><circle cx="275" cy="32" r="3.5" fill="#fde047"/>
+  <!-- Crispy Waffle Cone -->
+  <polygon points="128,96 192,96 160,174" fill="#d97706" stroke="#fbbf24" stroke-width="1.5"/>
+  <path d="M136 112 L176 132 M144 132 L169 146 M184 112 L144 132 M176 132 L151 146" stroke="#92400e" stroke-width="1.2"/>
+  <!-- Golden Wafer Fan -->
+  <path d="M174 66 L198 44 L212 62 L184 80 Z" fill="#fcd34d" stroke="#b45309" stroke-width="1.2"/>
+  <!-- 3 Artisan Gelato Scoops -->
+  <!-- Hazelnut Scoop -->
+  <circle cx="142" cy="86" r="22" fill="#e7c697" stroke="#fef3c7" stroke-width="1"/>
+  <!-- Pistachio Scoop -->
+  <circle cx="178" cy="86" r="22" fill="#86efac" stroke="#dcfce7" stroke-width="1"/>
+  <!-- Stracciatella Top Scoop -->
+  <circle cx="160" cy="64" r="23" fill="#fffbeb" stroke="#fde68a" stroke-width="1.2"/>
+  <path d="M150 56 l5 3 M165 54 l-4 5 M156 68 l6 -2 M168 67 l-4 4 M147 65 l4 2" stroke="#451a03" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Frost & Magic Sparkles -->
+  <g fill="#a5f3fc">
+    <circle cx="105" cy="75" r="2.2"/><circle cx="218" cy="82" r="2.2"/><circle cx="115" cy="115" r="1.8"/><circle cx="208" cy="112" r="1.8"/>
+  </g>
+</svg>`,
         text: "« Même au cœur de décembre, une potion sucrée, onctueuse et colorée s’y déguste en flânant : noisette, pistache ou stracciatella… les magiciens locaux en ont fait un art. »"
       },
       {
         day: 6,
         title: "La Langue Chantante",
-        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 34V14l18-4v20"/><circle cx="13" cy="34" r="4" fill="currentColor"/><circle cx="31" cy="30" r="4" fill="currentColor"/><path d="M8 20c3-2 5-2 8 0" stroke-linecap="round"/></svg>`,
+        icon: `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="s6_sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/><stop offset="60%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#4c1d95"/>
+    </linearGradient>
+    <linearGradient id="s6_lute" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="190" fill="url(#s6_sky)"/>
+  <!-- Flowing Musical Ribbon -->
+  <path d="M20 135 C90 95, 145 140, 210 82 C245 50, 280 58, 308 36" fill="none" stroke="#fde68a" stroke-width="2" opacity="0.65"/>
+  <path d="M20 143 C95 103, 150 148, 215 90 C250 58, 285 66, 312 44" fill="none" stroke="#5eead4" stroke-width="1.2" opacity="0.5"/>
+  <!-- Terracotta Rooftops Silhouette -->
+  <polygon points="0,190 0,152 55,134 115,155 115,190" fill="#1e1538"/>
+  <polygon points="205,190 205,148 265,128 320,146 320,190" fill="#1e1538"/>
+  <!-- Golden Mandolin -->
+  <g transform="translate(132, 118) rotate(-32)">
+    <ellipse cx="0" cy="14" rx="22" ry="27" fill="url(#s6_lute)" stroke="#fef3c7" stroke-width="1.4"/>
+    <circle cx="0" cy="10" r="7" fill="#451a03" stroke="#fde68a" stroke-width="1"/>
+    <rect x="-3.5" y="-44" width="7" height="34" rx="2" fill="#78350f"/>
+    <line x1="-1.5" y1="-42" x2="-1.5" y2="26" stroke="#fef9c3" stroke-width="0.7"/>
+    <line x1="1.5" y1="-42" x2="1.5" y2="26" stroke="#fef9c3" stroke-width="0.7"/>
+  </g>
+  <!-- Glowing Musical Notes Floating -->
+  <g fill="#fde047">
+    <circle cx="182" cy="76" r="5"/><path d="M186 76 V50 L204 45 V71" fill="none" stroke="#fde047" stroke-width="2.5"/><circle cx="200" cy="71" r="5"/>
+    <circle cx="238" cy="52" r="4.5"/><path d="M242 52 V30 L252 34" fill="none" stroke="#5eead4" stroke-width="2.2"/>
+    <circle cx="96" cy="78" r="4"/><path d="M100 78 V58 L109 61" fill="none" stroke="#c4b5fd" stroke-width="2"/>
+  </g>
+</svg>`,
         text: "« Là-bas, les mots dansent comme une musique : chaque phrase finit presque toujours par une voyelle ouverte, et même un simple “bonjour” ressemble à un poème. »"
       },
       {
         day: 7,
         title: "Le Coquillage de Nacre",
-        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 26c0-10 7-16 16-16s16 6 16 16c-4 4-8 6-16 10-8-4-12-6-16-10z"/><path d="M24 36V10M24 36L14 14M24 36L34 14"/></svg>`,
+        icon: `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="s7_sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/><stop offset="45%" stop-color="#fbcfe8"/><stop offset="100%" stop-color="#bae6fd"/>
+    </linearGradient>
+    <linearGradient id="s7_sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2dd4bf"/><stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <radialGradient id="s7_shell" cx="50%" cy="65%" r="55%">
+      <stop offset="0%" stop-color="#fff1f2"/><stop offset="65%" stop-color="#fed7aa"/><stop offset="100%" stop-color="#f59e0b"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="190" fill="url(#s7_sky)"/>
+  <!-- Sunbeams -->
+  <polygon points="160,10 60,130 260,130" fill="#fffbeb" opacity="0.35"/>
+  <!-- Stylized Renaissance Sea -->
+  <rect x="0" y="124" width="320" height="66" fill="url(#s7_sea)"/>
+  <path d="M12 138 Q30 132 48 138 T84 138 M224 142 Q242 136 260 142 T296 142 M60 162 Q82 155 104 162 T148 162" fill="none" stroke="#ccfbf1" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Giant Pearlescent Scallop Shell -->
+  <path d="M92 114 C92 66, 228 66, 228 114 C205 128, 182 134, 160 144 C138 134, 115 128, 92 114 Z" fill="url(#s7_shell)" stroke="#d97706" stroke-width="1.5"/>
+  <path d="M160 144 L160 76 M160 144 L132 80 M160 144 L188 80 M160 144 L108 94 M160 144 L212 94" stroke="#f59e0b" stroke-width="1.1" opacity="0.7"/>
+  <!-- Luminous Pearl / Venus Aura -->
+  <circle cx="160" cy="112" r="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <!-- Drifting Rose Petals -->
+  <g fill="#f43f5e" opacity="0.78">
+    <ellipse cx="64" cy="54" rx="5" ry="3" transform="rotate(25 64 54)"/>
+    <ellipse cx="256" cy="48" rx="5" ry="3" transform="rotate(-20 256 48)"/>
+    <ellipse cx="82" cy="84" rx="4.5" ry="2.5" transform="rotate(-35 82 84)"/>
+    <ellipse cx="242" cy="82" rx="4.5" ry="2.5" transform="rotate(30 242 82)"/>
+  </g>
+</svg>`,
         text: "« Sur une toile célèbre conservée dans un palais aux mille galeries, une déesse naît de l’écume des vagues, portée jusqu’au rivage sur un immense coquillage. »"
       },
       {
         day: 8,
         title: "Le Pont des Orfèvres",
-        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 34h36M10 34a7 7 0 0 1 14 0M24 34a7 7 0 0 1 14 0"/><rect x="11" y="18" width="26" height="9" rx="1"/><path d="M16 18v9M24 18v9M32 18v9"/></svg>`,
+        icon: `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="s8_sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b0764"/><stop offset="55%" stop-color="#d97706"/><stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <linearGradient id="s8_river" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/><stop offset="45%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="190" fill="url(#s8_sky)"/>
+  <rect x="0" y="122" width="320" height="68" fill="url(#s8_river)"/>
+  <!-- Medieval Bridge with 3 Arches -->
+  <path d="M0 94 L320 94 L320 124 L276 124 A34 26 0 0 0 208 124 L194 124 A34 26 0 0 0 126 124 L112 124 A34 26 0 0 0 44 124 L0 124 Z" fill="#92400e" stroke="#451a03" stroke-width="1.2"/>
+  <!-- Goldsmith Timbered Shops on the Bridge -->
+  <g stroke="#451a03" stroke-width="1">
+    <rect x="34" y="64" width="44" height="30" fill="#fef3c7"/>
+    <polygon points="30,64 56,50 82,64" fill="#b91c1c"/>
+    <rect x="82" y="58" width="52" height="36" fill="#fde68a"/>
+    <polygon points="78,58 108,42 138,58" fill="#991b1b"/>
+    <rect x="138" y="66" width="46" height="28" fill="#fed7aa"/>
+    <rect x="188" y="56" width="54" height="38" fill="#fef3c7"/>
+    <polygon points="184,56 215,40 246,56" fill="#b91c1c"/>
+    <rect x="246" y="64" width="44" height="30" fill="#fde68a"/>
+    <polygon points="242,64 268,50 294,64" fill="#991b1b"/>
+  </g>
+  <!-- Glowing Shop Windows -->
+  <g fill="#fbbf24">
+    <rect x="46" y="72" width="8" height="10"/><rect x="60" y="72" width="8" height="10"/>
+    <rect x="96" y="68" width="10" height="11"/><rect x="114" y="68" width="10" height="11"/>
+    <rect x="202" y="66" width="10" height="11"/><rect x="220" y="66" width="10" height="11"/>
+  </g>
+  <!-- Golden Reflections on the River -->
+  <ellipse cx="160" cy="148" rx="72" ry="4" fill="#fde047" opacity="0.55"/>
+  <ellipse cx="160" cy="164" rx="48" ry="3" fill="#fef08a" opacity="0.4"/>
+</svg>`,
         text: "« Un vieux pont de pierre enjambe un fleuve paisible ; depuis des siècles, ses arches ne portent pas de simples maisons, mais des échoppes d’orfèvres étincelantes. »"
       },
       {
         day: 9,
         title: "La Louve et les Jumeaux",
-        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 36v-9l4-5h15l5-7 3 4-2 5v12M19 27v9M29 27v9"/><circle cx="21" cy="34" r="2.2" fill="currentColor"/><circle cx="27" cy="34" r="2.2" fill="currentColor"/></svg>`,
+        icon: `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="s9_sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#05081c"/><stop offset="65%" stop-color="#172554"/><stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <radialGradient id="s9_moon" cx="50%" cy="42%" r="36%">
+      <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.95"/><stop offset="55%" stop-color="#fde68a" stop-opacity="0.25"/><stop offset="100%" stop-color="#172554" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="190" fill="url(#s9_sky)"/>
+  <circle cx="160" cy="76" r="64" fill="url(#s9_moon)"/>
+  <circle cx="160" cy="76" r="24" fill="#fef9c3"/>
+  <!-- Seven Hills & Winding River -->
+  <path d="M0 132 Q60 112 120 130 T240 122 T320 134 L320 190 L0 190 Z" fill="#0f172a"/>
+  <path d="M0 166 Q110 152 190 168 T320 160 L320 190 L0 190 Z" fill="#38bdf8" opacity="0.35"/>
+  <!-- Noble She-Wolf Silhouette -->
+  <path d="M116 144 L122 108 L134 94 L182 94 L198 76 L205 70 L208 78 L216 82 L212 90 L198 96 L194 144 L185 144 L185 116 L132 116 L126 144 Z" fill="#d97706" stroke="#fde68a" stroke-width="1.2"/>
+  <!-- Twin Glowing Cradles beneath -->
+  <path d="M138 142 Q148 150 158 142 Z" fill="#fef08a"/>
+  <path d="M162 142 Q172 150 182 142 Z" fill="#fef08a"/>
+  <circle cx="148" cy="138" r="3" fill="#fffbeb"/><circle cx="172" cy="138" r="3" fill="#fffbeb"/>
+</svg>`,
         text: "« Bien avant les rois et les empereurs, une légende raconte qu’une louve veilla sur deux frères abandonnés au bord d’un fleuve, donnant naissance à une cité éternelle. »"
       },
       {
         day: 10,
         title: "Le Dôme Sans Colonnes",
-        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 38h28M12 38V28c0-9 5-15 12-17 7 2 12 8 12 17v10"/><path d="M21 11V7h6v4M24 4v3M12 28h24"/></svg>`,
+        icon: `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="s10_sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/><stop offset="60%" stop-color="#701a75"/><stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    <linearGradient id="s10_dome" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9a3412"/><stop offset="50%" stop-color="#ea580c"/><stop offset="100%" stop-color="#7c2d12"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="190" fill="url(#s10_sky)"/>
+  <!-- Marble Lantern Cupola Top -->
+  <rect x="150" y="24" width="20" height="18" fill="#fffbeb" stroke="#cbd5e1" stroke-width="1"/>
+  <polygon points="148,24 160,12 172,24" fill="#fde047"/>
+  <circle cx="160" cy="9" r="3.5" fill="#fef08a"/>
+  <!-- Octagonal Red Brick Dome with White Marble Ribs -->
+  <path d="M96 112 C96 64, 126 42, 160 42 C194 42, 224 64, 224 112 Z" fill="url(#s10_dome)"/>
+  <path d="M160 42 L160 112 M154 42 C132 52, 122 76, 122 112 M166 42 C188 52, 198 76, 198 112 M148 44 C112 58, 96 82, 96 112 M172 44 C208 58, 224 82, 224 112" fill="none" stroke="#fffbeb" stroke-width="2.2"/>
+  <!-- White, Green & Pink Marble Drum Base -->
+  <rect x="86" y="112" width="148" height="78" fill="#fffbeb"/>
+  <rect x="94" y="120" width="38" height="58" rx="18" fill="none" stroke="#047857" stroke-width="3"/>
+  <rect x="141" y="120" width="38" height="58" rx="18" fill="none" stroke="#be185d" stroke-width="3"/>
+  <rect x="188" y="120" width="38" height="58" rx="18" fill="none" stroke="#047857" stroke-width="3"/>
+  <circle cx="113" cy="138" r="7" fill="#1e1b4b"/><circle cx="160" cy="138" r="7" fill="#1e1b4b"/><circle cx="207" cy="138" r="7" fill="#1e1b4b"/>
+</svg>`,
         text: "« Imaginez une coupole de briques rouges si immense qu’on la crut impossible à bâtir sans échafaudage, veillant sur une cathédrale de marbre blanc, vert et rose. »"
       },
       {
         day: 11,
         title: "L’Éventail de Terre Cuite",
-        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 22a19 19 0 0 1 34 0L24 38z"/><path d="M24 38L14 16M24 38V13M24 38l10-22"/></svg>`,
+        icon: `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="s11_sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#311042"/><stop offset="65%" stop-color="#c2410c"/><stop offset="100%" stop-color="#fdba74"/>
+    </linearGradient>
+    <radialGradient id="s11_piazza" cx="50%" cy="100%" r="75%">
+      <stop offset="0%" stop-color="#fed7aa"/><stop offset="55%" stop-color="#c2410c"/><stop offset="100%" stop-color="#7c2d12"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="190" fill="url(#s11_sky)"/>
+  <!-- Medieval Palazzo & Slender Bell Tower -->
+  <rect x="40" y="76" width="240" height="44" fill="#7c2d12"/>
+  <rect x="186" y="16" width="20" height="104" fill="#9a3412" stroke="#fdba74" stroke-width="0.8"/>
+  <rect x="182" y="14" width="28" height="14" fill="#fffbeb"/>
+  <polygon points="184,14 196,4 208,14" fill="#fde047"/>
+  <!-- Shell-Shaped Terracotta Fan Piazza -->
+  <path d="M18 118 Q160 104 302 118 L320 190 L0 190 Z" fill="url(#s11_piazza)"/>
+  <!-- Radiating White Travertine Ribs of the Shell -->
+  <g stroke="#ffedd5" stroke-width="1.6" opacity="0.85">
+    <line x1="160" y1="188" x2="45" y2="116"/>
+    <line x1="160" y1="188" x2="90" y2="113"/>
+    <line x1="160" y1="188" x2="136" y2="111"/>
+    <line x1="160" y1="188" x2="184" y2="111"/>
+    <line x1="160" y1="188" x2="230" y2="113"/>
+    <line x1="160" y1="188" x2="275" y2="116"/>
+  </g>
+  <!-- Festive Palio Banners -->
+  <polygon points="62,76 74,76 68,94" fill="#fde047"/>
+  <polygon points="108,76 120,76 114,94" fill="#38bdf8"/>
+  <polygon points="236,76 248,76 242,94" fill="#f43f5e"/>
+</svg>`,
         text: "« La troisième cité cache une place unique au monde : inclinée comme un théâtre antique, pavée de briques rouges en forme de coquillage, où résonne le galop d’une course légendaire. »"
       },
       {
         day: 12,
         title: "Le Géant de Marbre",
-        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="13" r="4"/><path d="M18 22h12l-2 11h-8zM20 33v8M28 33v8M14 24l4-2M30 22l5-5"/><path d="M10 10l2 2M36 9l2 2" stroke-linecap="round"/></svg>`,
+        icon: `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="s12_left" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="s12_right" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <radialGradient id="s12_spot" cx="50%" cy="35%" r="50%">
+      <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.45"/><stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Left Half: Marble Sculpture -->
+  <rect x="0" y="0" width="160" height="190" fill="url(#s12_left)"/>
+  <circle cx="80" cy="84" r="68" fill="url(#s12_spot)"/>
+  <rect x="52" y="154" width="56" height="24" rx="2" fill="#cbd5e1"/>
+  <circle cx="80" cy="48" r="11" fill="#f8fafc"/>
+  <path d="M64 64 Q80 58 96 64 L92 108 L68 108 Z" fill="#f1f5f9"/>
+  <path d="M70 108 L68 154 M90 108 L92 154" stroke="#f8fafc" stroke-width="9" stroke-linecap="round"/>
+  <path d="M64 66 L54 94 M96 66 L106 52" stroke="#f8fafc" stroke-width="7" stroke-linecap="round"/>
+  <!-- Right Half: Starry Vaulted Chapel Ceiling -->
+  <rect x="160" y="0" width="160" height="190" fill="url(#s12_right)"/>
+  <path d="M168 92 Q240 20 312 92" fill="none" stroke="#fbbf24" stroke-width="3"/>
+  <g fill="#fde047">
+    <path d="M210 56 l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+    <path d="M262 46 l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/>
+    <circle cx="192" cy="78" r="2"/><circle cx="240" cy="74" r="2.2"/><circle cx="286" cy="76" r="2"/>
+  </g>
+  <!-- Two Luminous Hands Reaching in the Sky -->
+  <path d="M188 122 Q216 112 234 118" fill="none" stroke="#fed7aa" stroke-width="4" stroke-linecap="round"/>
+  <path d="M292 114 Q264 110 244 118" fill="none" stroke="#fde68a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="239" cy="118" r="3" fill="#fffbeb"/>
+  <!-- Golden Center Divider -->
+  <line x1="160" y1="0" x2="160" y2="190" stroke="#fbbf24" stroke-width="1.5"/>
+</svg>`,
         text: "« Ici, un héros de marbre blanc défie un adversaire invisible, tandis qu’ailleurs, un maître peignit la voûte d’une chapelle la tête levée vers les étoiles pendant quatre ans. »"
       },
       {
         day: 13,
         title: "L’Arène des Gladiateurs",
-        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 37h32M10 37V17l14 4 14-5v21"/><path d="M14 37v-6a2 2 0 0 1 4 0v6M22 37v-6a2 2 0 0 1 4 0v6M30 37v-6a2 2 0 0 1 4 0v6"/></svg>`,
+        icon: `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="s13_sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/><stop offset="55%" stop-color="#9a3412"/><stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="s13_stone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fde68a"/><stop offset="50%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="190" fill="url(#s13_sky)"/>
+  <!-- Stars emerging at top -->
+  <circle cx="52" cy="24" r="1.6" fill="#fef9c3"/><circle cx="268" cy="28" r="1.8" fill="#fef9c3"/><circle cx="215" cy="18" r="1.4" fill="#fef9c3"/>
+  <!-- Colosseum Tiered Amphitheater Silhouette -->
+  <path d="M26 164 L26 62 L182 62 L196 86 L252 86 L264 114 L294 114 L294 164 Z" fill="url(#s13_stone)"/>
+  <!-- Tiered Arches with Warm Torchlight -->
+  <g fill="#451a03">
+    <rect x="42" y="74" width="14" height="20" rx="7"/><rect x="68" y="74" width="14" height="20" rx="7"/>
+    <rect x="94" y="74" width="14" height="20" rx="7"/><rect x="120" y="74" width="14" height="20" rx="7"/>
+    <rect x="146" y="74" width="14" height="20" rx="7"/>
+    <rect x="42" y="104" width="14" height="20" rx="7"/><rect x="68" y="104" width="14" height="20" rx="7"/>
+    <rect x="94" y="104" width="14" height="20" rx="7"/><rect x="120" y="104" width="14" height="20" rx="7"/>
+    <rect x="146" y="104" width="14" height="20" rx="7"/><rect x="172" y="104" width="14" height="20" rx="7"/>
+    <rect x="198" y="104" width="14" height="20" rx="7"/><rect x="224" y="104" width="14" height="20" rx="7"/>
+  </g>
+  <!-- Glowing Amber Lower Arcades -->
+  <g fill="#fef08a">
+    <rect x="42" y="134" width="14" height="22" rx="7"/><rect x="68" y="134" width="14" height="22" rx="7"/>
+    <rect x="94" y="134" width="14" height="22" rx="7"/><rect x="120" y="134" width="14" height="22" rx="7"/>
+    <rect x="146" y="134" width="14" height="22" rx="7"/><rect x="172" y="134" width="14" height="22" rx="7"/>
+    <rect x="198" y="134" width="14" height="22" rx="7"/><rect x="224" y="134" width="14" height="22" rx="7"/>
+    <rect x="250" y="134" width="14" height="22" rx="7"/>
+  </g>
+  <rect x="0" y="164" width="320" height="26" fill="#1c1917"/>
+</svg>`,
         text: "« Un amphithéâtre colossal de pierre blonde, vieux de deux mille ans, dresse encore ses arches brisées vers le ciel comme le squelette d’un géant endormi. »"
       },
       {
         day: 14,
         title: "La Fleur de Lys Rouge",
-        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 8c-3 6-4 12 0 18 4-6 3-12 0-18z"/><path d="M24 26c-7-6-14-3-12 3 2 4 8 2 12-3zM24 26c7-6 14-3 12 3-2 4-8 2-12-3z"/><path d="M15 32h18M24 26v14"/></svg>`,
+        icon: `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="s14_bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#064e3b"/><stop offset="100%" stop-color="#022c22"/>
+    </linearGradient>
+    <radialGradient id="s14_aura" cx="50%" cy="48%" r="44%">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.95"/><stop offset="70%" stop-color="#fde68a" stop-opacity="0.25"/><stop offset="100%" stop-color="#022c22" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="190" fill="url(#s14_bg)"/>
+  <circle cx="160" cy="95" r="76" fill="url(#s14_aura)"/>
+  <!-- Illuminated Manuscript Gold Frame -->
+  <rect x="22" y="16" width="276" height="158" rx="14" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <!-- Crimson Red Fleur-de-Lis -->
+  <g fill="#dc2626" stroke="#fef2f2" stroke-width="1">
+    <!-- Central Petal -->
+    <path d="M160 28 C146 54, 146 84, 160 112 C174 84, 174 54, 160 28 Z"/>
+    <!-- Left Petal -->
+    <path d="M155 108 C126 74, 96 86, 108 114 C116 128, 138 122, 155 108 Z"/>
+    <!-- Right Petal -->
+    <path d="M165 108 C194 74, 224 86, 212 114 C204 128, 182 122, 165 108 Z"/>
+    <!-- Stamen & Base -->
+    <rect x="128" y="114" width="64" height="8" rx="4" fill="#fbbf24"/>
+    <path d="M148 122 L160 156 L172 122 Z"/>
+  </g>
+  <!-- Golden Fireflies & Spring Blossoms -->
+  <g fill="#fde047">
+    <circle cx="72" cy="54" r="2.5"/><circle cx="248" cy="58" r="2.5"/><circle cx="68" cy="136" r="2.5"/><circle cx="252" cy="134" r="2.5"/>
+  </g>
+</svg>`,
         text: "« La cité des arts porte pour emblème une fleur de lys écarlate, et son nom même évoque l’éclosion des fleurs et le printemps éternel. »"
       },
       {
         day: 15,
         title: "Les Trois Collines d’Ocre",
-        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 36c6-10 12-10 18 0M16 36c6-12 12-12 18 0M26 36c5-9 11-9 16 0"/><path d="M36 22v6M34 25h4" stroke-linecap="round"/></svg>`,
+        icon: `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="s15_sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b0764"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+    <linearGradient id="s15_hill1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d97706"/><stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="s15_hill2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b45309"/><stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="190" fill="url(#s15_sky)"/>
+  <!-- Three Ochre Hills with Medieval Hilltop Towers -->
+  <!-- Hill 1 (Left) -->
+  <path d="M-10 145 Q55 72 125 145 Z" fill="url(#s15_hill1)"/>
+  <rect x="48" y="88" width="18" height="16" fill="#78350f"/>
+  <!-- Hill 3 (Right) -->
+  <path d="M190 148 Q255 68 330 148 Z" fill="url(#s15_hill1)"/>
+  <rect x="248" y="84" width="16" height="18" fill="#78350f"/>
+  <!-- Hill 2 (Center Foreground) -->
+  <path d="M55 190 Q160 66 265 190 Z" fill="url(#s15_hill2)"/>
+  <rect x="148" y="96" width="24" height="18" fill="#fef3c7" stroke="#78350f" stroke-width="1"/>
+  <rect x="157" y="76" width="6" height="22" fill="#dc2626"/>
+  <!-- Winding Lane & Cypress Trees -->
+  <path d="M160 128 Q135 148 175 166 T145 190" fill="none" stroke="#fde68a" stroke-width="3" opacity="0.7"/>
+  <g fill="#064e3b">
+    <path d="M116 144 Q119 116 122 144 Z"/><path d="M126 148 Q129 120 132 148 Z"/>
+    <path d="M194 146 Q197 118 200 146 Z"/><path d="M204 150 Q207 124 210 150 Z"/>
+  </g>
+</svg>`,
         text: "« Plus discrète que ses deux grandes sœurs, la troisième ville se dresse sur trois collines d’argile ocre, entourée de remparts médiévaux et de cyprès dessinant des vagues vertes. »"
       },
       {
         day: 16,
         title: "Les Trois Blasons",
-        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 10h16v13c0 8-8 14-8 14s-8-6-8-14z"/><path d="M16 22h16" /><path d="M24 10v27" stroke-dasharray="2 2"/></svg>`,
+        icon: `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="s16_bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="190" fill="url(#s16_bg)"/>
+  <!-- Golden Chains -->
+  <line x1="66" y1="0" x2="66" y2="54" stroke="#fbbf24" stroke-width="2" stroke-dasharray="3 2"/>
+  <line x1="160" y1="0" x2="160" y2="44" stroke="#fbbf24" stroke-width="2" stroke-dasharray="3 2"/>
+  <line x1="254" y1="0" x2="254" y2="54" stroke="#fbbf24" stroke-width="2" stroke-dasharray="3 2"/>
+
+  <!-- Shield 1: The She-Wolf (Rome) -->
+  <g transform="translate(66, 98)">
+    <path d="M-32 -42 L32 -42 L32 4 C32 30, 0 46, 0 46 C0 46, -32 30, -32 4 Z" fill="#991b1b" stroke="#fbbf24" stroke-width="2.5"/>
+    <path d="M-16 12 L-12 -4 L12 -4 L18 -14 L22 -8 L16 0 L14 12" fill="none" stroke="#fde047" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="0" cy="-22" r="2.5" fill="#fef08a"/>
+  </g>
+
+  <!-- Shield 2: The Crimson Lily (Florence) -->
+  <g transform="translate(160, 92)">
+    <path d="M-36 -46 L36 -46 L36 6 C36 34, 0 52, 0 52 C0 52, -36 34, -36 6 Z" fill="#fffbeb" stroke="#fbbf24" stroke-width="3"/>
+    <path d="M0 -28 C-8 -12, -8 4, 0 18 C8 4, 8 -12, 0 -28 Z" fill="#dc2626"/>
+    <path d="M-2 14 C-18 -4, -28 4, -22 18 C-16 24, -6 20, -2 14 Z" fill="#dc2626"/>
+    <path d="M2 14 C18 -4, 28 4, 22 18 C16 24, 6 20, 2 14 Z" fill="#dc2626"/>
+    <rect x="-14" y="16" width="28" height="4" rx="2" fill="#d97706"/>
+  </g>
+
+  <!-- Shield 3: Black & White Balzana (Siena) -->
+  <g transform="translate(254, 98)">
+    <clipPath id="s16_clip">
+      <path d="M-32 -42 L32 -42 L32 4 C32 30, 0 46, 0 46 C0 46, -32 30, -32 4 Z"/>
+    </clipPath>
+    <g clip-path="url(#s16_clip)">
+      <rect x="-34" y="-44" width="68" height="46" fill="#f8fafc"/>
+      <rect x="-34" y="2" width="68" height="48" fill="#0f172a"/>
+    </g>
+    <path d="M-32 -42 L32 -42 L32 4 C32 30, 0 46, 0 46 C0 46, -32 30, -32 4 Z" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+  </g>
+</svg>`,
         text: "« Trois emblèmes pour un seul voyage : la Louve antique, le Lys des artistes et la Balzane noire et blanche des cavaliers. Saurez-vous réunir les trois royaumes ? »"
       },
       {
         day: 17,
         title: "Les Valises Enchantées",
-        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><rect x="11" y="16" width="26" height="22" rx="4"/><path d="M19 16v-4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4M18 16v22M30 16v22"/><path d="M39 10l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="currentColor"/></svg>`,
+        icon: `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="s17_bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <radialGradient id="s17_magic" cx="50%" cy="55%" r="48%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.65"/><stop offset="100%" stop-color="#1e1b4b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="190" fill="url(#s17_bg)"/>
+  <circle cx="160" cy="108" r="85" fill="url(#s17_magic)"/>
+  <!-- Floor -->
+  <rect x="0" y="158" width="320" height="32" fill="#27170c"/>
+  <!-- 4 Vintage Suitcases Stacked -->
+  <!-- Suitcase 1 (Bottom Large) -->
+  <rect x="74" y="116" width="172" height="42" rx="8" fill="#7c2d12" stroke="#fbbf24" stroke-width="1.5"/>
+  <line x1="108" y1="116" x2="108" y2="158" stroke="#f59e0b" stroke-width="4"/>
+  <line x1="212" y1="116" x2="212" y2="158" stroke="#f59e0b" stroke-width="4"/>
+  <!-- Suitcase 2 (Middle) -->
+  <rect x="92" y="82" width="136" height="34" rx="7" fill="#b45309" stroke="#fde68a" stroke-width="1.4"/>
+  <line x1="122" y1="82" x2="122" y2="116" stroke="#78350f" stroke-width="3.5"/>
+  <line x1="198" y1="82" x2="198" y2="116" stroke="#78350f" stroke-width="3.5"/>
+  <!-- Suitcase 3 (Teen / Pastel Teal) -->
+  <rect x="114" y="56" width="92" height="26" rx="6" fill="#0f766e" stroke="#5eead4" stroke-width="1.3"/>
+  <!-- Suitcase 4 (Child / Starry Gold Slightly Ajar) -->
+  <g transform="translate(160, 44) rotate(-5)">
+    <rect x="-32" y="-12" width="64" height="22" rx="5" fill="#be185d" stroke="#fbcfe8" stroke-width="1.3"/>
+    <path d="M-10 -12 V-18 H10 V-12" fill="none" stroke="#fde68a" stroke-width="2"/>
+  </g>
+  <!-- Golden Stardust & 4 Golden Tickets Floating Out -->
+  <rect x="216" y="64" width="24" height="11" rx="2" transform="rotate(18 216 64)" fill="#fef08a" stroke="#d97706" stroke-width="0.8"/>
+  <rect x="78" y="68" width="24" height="11" rx="2" transform="rotate(-15 78 68)" fill="#fef08a" stroke="#d97706" stroke-width="0.8"/>
+  <g fill="#fef9c3">
+    <circle cx="132" cy="24" r="2.2"/><circle cx="188" cy="22" r="2.5"/><circle cx="160" cy="14" r="2"/>
+  </g>
+</svg>`,
         text: "« Préparez vos plus beaux souliers pour arpenter les ruelles pavées, vos yeux pour les chefs-d’œuvre et votre appétit pour les trésors de la botte… Plus que deux nuits ! »"
       },
       {
         day: 18,
         title: "L’Aube du Départ",
-        icon: `<svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 34h32M15 34a9 9 0 0 1 18 0"/><path d="M24 14v5M13 19l3 3M35 19l-3 3M9 28h4M35 28h4" stroke-linecap="round"/></svg>`,
+        icon: `<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="s18_sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/><stop offset="48%" stop-color="#db2777"/><stop offset="82%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#fef08a"/>
+    </linearGradient>
+    <linearGradient id="s18_sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="190" fill="url(#s18_sky)"/>
+  <!-- Rising Sun on the Eastern Horizon -->
+  <circle cx="196" cy="118" r="34" fill="#fef9c3" opacity="0.95"/>
+  <circle cx="196" cy="118" r="56" fill="#fde047" opacity="0.28"/>
+  <!-- Sea -->
+  <rect x="0" y="118" width="320" height="72" fill="url(#s18_sea)"/>
+  <!-- Shimmering Golden Path Across the Waves -->
+  <polygon points="184,118 208,118 246,190 146,190" fill="#fde047" opacity="0.45"/>
+  <!-- Corsican Headland & Genoese Tower Silhouette on the Left -->
+  <path d="M0 190 L0 108 Q46 112 88 156 L112 190 Z" fill="#090d16"/>
+  <rect x="26" y="76" width="16" height="36" fill="#090d16"/>
+  <rect x="23" y="72" width="22" height="5" fill="#090d16"/>
+  <!-- Four Seabirds / Stars Gliding Toward the Horizon -->
+  <path d="M126 66 q6 -6 12 0 q6 -6 12 0" fill="none" stroke="#fef9c3" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M148 52 q5 -5 10 0 q5 -5 10 0" fill="none" stroke="#fef9c3" stroke-width="1.4" stroke-linecap="round"/>
+</svg>`,
         text: "« Demain, l’aube ouvrira la dernière porte. Les quatre voyageurs quitteront leur île pour rejoindre la péninsule des arts, des légendes et de la dolce vita. Bon voyage ! »"
       }
     ];
@@ -1630,7 +2238,7 @@
           centerContent = `<div class="wax-seal">✦</div>`;
           footerLabel = `Briser le sceau`;
         } else {
-          centerContent = `<div class="door-emblem">${clue.icon}</div>`;
+          centerContent = `<div class="door-painting">${clue.icon}</div>`;
           footerLabel = clue.title;
         }
 
@@ -1702,6 +2310,47 @@
             <span class="finale-badge">✦ Le Secret est Révélé · 19 Décembre 2026 ✦</span>
             <h3>Benvenuti in Italia</h3>
             <div class="finale-cities">Florence · Rome · Sienne</div>
+            <div class="finale-triptych" aria-hidden="true">
+              <svg viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="fin_sky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1e1b4b"/><stop offset="55%" stop-color="#9a3412"/><stop offset="100%" stop-color="#fde68a"/>
+                  </linearGradient>
+                </defs>
+                <rect width="720" height="190" fill="url(#fin_sky)"/>
+                <!-- Stars & Fireworks -->
+                <g fill="#fef9c3">
+                  <circle cx="95" cy="28" r="2"/><circle cx="240" cy="22" r="2.2"/><circle cx="480" cy="24" r="2.2"/><circle cx="635" cy="30" r="2"/>
+                  <path d="M360 18 l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fde047"/>
+                </g>
+                <!-- Left: Florence Duomo -->
+                <path d="M72 132 C72 90, 96 72, 125 72 C154 72, 178 90, 178 132 Z" fill="#ea580c" stroke="#fffbeb" stroke-width="1.5"/>
+                <rect x="118" y="56" width="14" height="16" fill="#fffbeb"/>
+                <rect x="64" y="132" width="122" height="58" fill="#fffbeb"/>
+                <rect x="74" y="140" width="26" height="42" rx="13" fill="none" stroke="#047857" stroke-width="2.5"/>
+                <rect x="112" y="140" width="26" height="42" rx="13" fill="none" stroke="#be185d" stroke-width="2.5"/>
+                <rect x="150" y="140" width="26" height="42" rx="13" fill="none" stroke="#047857" stroke-width="2.5"/>
+                <!-- Center: Rome Colosseum -->
+                <path d="M255 190 L255 88 L398 88 L410 110 L452 110 L465 134 L465 190 Z" fill="#d97706" stroke="#fef3c7" stroke-width="1.2"/>
+                <g fill="#fef08a">
+                  <rect x="272" y="102" width="12" height="18" rx="6"/><rect x="296" y="102" width="12" height="18" rx="6"/>
+                  <rect x="320" y="102" width="12" height="18" rx="6"/><rect x="344" y="102" width="12" height="18" rx="6"/>
+                  <rect x="368" y="102" width="12" height="18" rx="6"/>
+                  <rect x="272" y="132" width="12" height="20" rx="6"/><rect x="296" y="132" width="12" height="20" rx="6"/>
+                  <rect x="320" y="132" width="12" height="20" rx="6"/><rect x="344" y="132" width="12" height="20" rx="6"/>
+                  <rect x="368" y="132" width="12" height="20" rx="6"/><rect x="392" y="132" width="12" height="20" rx="6"/>
+                  <rect x="416" y="132" width="12" height="20" rx="6"/>
+                </g>
+                <!-- Right: Siena Torre del Mangia & Hills -->
+                <path d="M490 190 Q595 112 720 190 Z" fill="#92400e"/>
+                <rect x="530" y="114" width="124" height="44" fill="#7c2d12"/>
+                <rect x="614" y="42" width="18" height="116" fill="#b45309" stroke="#fde68a" stroke-width="1"/>
+                <rect x="610" y="38" width="26" height="14" fill="#fffbeb"/>
+                <path d="M674 152 Q678 118 682 152 Z M688 156 Q692 124 696 156 Z" fill="#064e3b"/>
+                <!-- Foreground Golden Ribbon -->
+                <rect x="0" y="176" width="720" height="14" fill="#1e1b4b"/>
+              </svg>
+            </div>
             <p class="finale-message">
               « Quatre voyageurs, trois cités éternelles et une infinité de souvenirs merveilleux à inventer ensemble. Préparez vos valises, l’aventure commence aujourd’hui ! »
             </p>
