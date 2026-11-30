@@ -19,3 +19,17 @@ GitHub Pages héberge un site statique public. Les indices sont présents dans l
 
 ## Révélation du 19 décembre
 La carte de révélation s’affiche automatiquement à partir du 19 décembre 2026 et annonce Florence, Rome et Sienne. Attention : les noms sont déjà présents dans le code source et pourraient être découverts avant cette date par une personne technique.
+
+
+## Notifications ntfy avec commune (Cloudflare Worker)
+
+Le calendrier propose, dans chaque message, un choix volontaire du prénom (Lylou ou Ghjulia), puis demande l’autorisation de géolocalisation du navigateur. Seule la commune issue du géocodage est envoyée à ntfy ; les coordonnées GPS ne figurent pas dans la notification. Si la permission est refusée, aucune localisation ni notification n’est transmise.
+
+1. Crée un sujet ntfy au nom aléatoire, puis abonne ton téléphone à ce sujet dans l’application ntfy : https://ntfy.sh/.
+2. Crée un Cloudflare Worker et colle le contenu de `worker.js`.
+3. Dans les variables/secrets du Worker, définis `NTFY_TOPIC` (nom du sujet) et, si ton sujet est protégé, `NTFY_TOKEN` (secret).
+4. Déploie le Worker et copie son URL `https://....workers.dev`.
+5. Dans `script.js`, remplace `https://REMPLACER-PAR-VOTRE-WORKER.workers.dev` par l’URL réelle du Worker.
+6. Republie les fichiers du site sur GitHub Pages.
+
+Le service utilise le géocodage inverse Nominatim/OpenStreetMap. La localisation est demandée uniquement après le clic sur « Envoyer un signe au gardien ». Le site ne conserve pas les coordonnées. Pour une utilisation familiale, évite de partager le sujet ntfy et le jeton. Le Worker doit être configuré avant de tester l’envoi.
