@@ -4,7 +4,7 @@ const year=2026, unlockMonth=11;
 const clues=[
 ['Le pacte des quatre','Quatre voyageurs. Un secret. Et une date à entourer. Pour l’instant, nous n’en dirons pas davantage… sauf que cette aventure se vivra ensemble.','day-01.webp'],
 ['Le nord n’est pas toujours au nord','Une boussole aime montrer une direction. Mais parfois, le plus beau des voyages commence quand on accepte de se perdre un peu.','day-02.webp'],
-['Le livre aux pages dorées','Quelque part, un décor nous attend. Il a tant d’histoires à raconter qu’un seul livre ne suffirait pas à les contenir.','day-03.webp'],
+['Quatre nombres, quatre lettres','La clé est l’alphabet : A vaut 1, B vaut 2, et ainsi de suite. Déchiffrez cette suite : 1 – 18 – 14 – 15. Le mot obtenu désigne un cours d’eau. Gardez-le précieusement : il vous servira plus tard.','day-03.webp'],
 ['Un petit rituel','Il y aura des pauses, des conversations qui s’éternisent et des instants où l’on prendra simplement le temps de regarder autour de soi.','day-04.webp'],
 ['La couleur du souvenir','Certains lieux ressemblent à des tableaux. D’autres donnent envie de sortir un carnet, un crayon ou un appareil photo.','day-05.webp'],
 ['La clé invisible','Il existe des portes que l’on n’ouvre pas avec une clé, mais avec un regard curieux. Nous en franchirons quelques-unes.','day-06.webp'],
