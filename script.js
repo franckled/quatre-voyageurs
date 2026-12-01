@@ -27,8 +27,8 @@ function dayAvailable(day){const d=parisDate();return d.getFullYear()>year||(d.g
 const calendar=$('#calendar');
 clues.forEach((clue,i)=>{const day=i+1,open=dayAvailable(day),b=document.createElement('button');b.className='door'+(open?' opened':'')+(parisDate().getFullYear()===year&&parisDate().getMonth()===unlockMonth&&parisDate().getDate()===day?' today':'');b.disabled=!open;b.setAttribute('aria-label',open?`Ouvrir l'indice du ${day} décembre`:`Case ${day}, encore fermée`);b.innerHTML=`${open?`<img class="door-art" src="assets/${clue[2]}" alt="Illustration du jour ${day}">`:'<span class="sealed-star">✧</span>'}<span class="num">${String(day).padStart(2,'0')}</span><span class="hint">${open?'Redécouvrir':'Scellée'}</span>`;b.addEventListener('click',()=>showLetter(day,clue));calendar.appendChild(b);});
 let activeDoorDay=null;
-function showLetter(day,clue){activeDoorDay=day;$('#visitorName').value='';$('#letterContent').hidden=true;$('#visitorGate').hidden=false;$('#checkinStatus').textContent='Avec votre accord, la commune sera transmise avec le numéro de la porte.';$('#sendCheckin').disabled=false;$('#letterDay').textContent=`LE ${day} DÉCEMBRE`;$('#letterTitle').textContent=clue[0];$('#letterText').textContent=clue[1];$('#letterArt').src=`assets/${clue[2]}`;$('#letterArt').alt=`Illustration : ${clue[0]}`;$('#modal').classList.add('visible');$('#modal').setAttribute('aria-hidden','false');}
-$('#revealCard').addEventListener('click',()=>{if(!$('#visitorName').value){$('#visitorGate').classList.add('needs-name');return;}$('#visitorGate').hidden=true;$('#letterContent').hidden=false;});
+function showLetter(day,clue){activeDoorDay=day;$('#visitorName').value='';$('#letterContent').hidden=true;$('#visitorGate').hidden=false;$('#checkinStatus').textContent='Le gardien recevra votre signe à l’ouverture.';$('#letterDay').textContent=`LE ${day} DÉCEMBRE`;$('#letterTitle').textContent=clue[0];$('#letterText').textContent=clue[1];$('#letterArt').src=`assets/${clue[2]}`;$('#letterArt').alt=`Illustration : ${clue[0]}`;$('#modal').classList.add('visible');$('#modal').setAttribute('aria-hidden','false');}
+$('#revealCard').addEventListener('click',()=>{const name=$('#visitorName').value;if(!name){$('#visitorGate').classList.add('needs-name');return;}$('#visitorGate').hidden=true;$('#letterContent').hidden=false;sendGuardianSign(name);});
 function closeLetter(){$('#modal').classList.remove('visible');$('#modal').setAttribute('aria-hidden','true');}
 document.querySelectorAll('[data-close]').forEach(x=>x.addEventListener('click',closeLetter));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLetter();});
 function updateCountdown(){const now=parisDate(),target=new Date('2026-12-19T00:00:00+01:00'),diff=Math.max(0,Math.ceil((target-now)/86400000));$('#countNumber').textContent=diff;$('#countLabel').textContent=diff===1?'jour avant le départ':'jours avant le départ';if(now>=target){$('#countNumber').textContent='✦';$('#countLabel').textContent='le grand jour est arrivé';}}
@@ -41,15 +41,13 @@ $('#music').addEventListener('click',()=>playing?stopMusic():startMusic());
 // Notification ntfy : la position n'est demandée qu'après le choix du prénom et le clic volontaire.
 // Configurer WORKER_URL avec l'URL du Cloudflare Worker déployé.
 const WORKER_URL = 'https://quatre-voyageurs.franck-leduff.workers.dev';
-$('#sendCheckin').addEventListener('click', async () => {
-  const name = $('#visitorName').value;
+async function sendGuardianSign(name) {
   const status = $('#checkinStatus');
-  const button = $('#sendCheckin');
-  if (!name) { status.textContent = 'Choisissez d’abord votre prénom.'; return; }
-  if (!navigator.geolocation) { status.textContent = 'La géolocalisation n’est pas disponible sur cet appareil.'; return; }
-  if (WORKER_URL.includes('REMPLACER-PAR-VOTRE-WORKER')) { status.textContent = 'Le service de notification doit encore être configuré par le gardien.'; return; }
-  button.disabled = true;
-  status.textContent = 'Nous cherchons la commune…';
+  status.textContent = 'Le gardien est prévenu… recherche de votre commune.';
+  if (!navigator.geolocation) {
+    status.textContent = 'Votre carte est ouverte, mais la géolocalisation n’est pas disponible sur cet appareil.';
+    return;
+  }
   navigator.geolocation.getCurrentPosition(async position => {
     try {
       const response = await fetch(WORKER_URL, {
@@ -57,13 +55,13 @@ $('#sendCheckin').addEventListener('click', async () => {
         body: JSON.stringify({name, day:activeDoorDay, latitude:position.coords.latitude, longitude:position.coords.longitude, accuracy:Math.round(position.coords.accuracy), openedAt:new Date().toISOString()})
       });
       if (!response.ok) throw new Error('Envoi impossible');
-      status.textContent = 'Un petit signe vient d’être envoyé au gardien. ✨';
+      status.textContent = 'Votre signe est bien arrivé chez le gardien. ✨';
     } catch (e) {
-      status.textContent = 'Le message n’a pas pu être envoyé. Vous pouvez réessayer.';
-      button.disabled = false;
+      status.textContent = 'La carte est ouverte, mais le signe n’a pas pu être envoyé.';
     }
   }, error => {
-    status.textContent = error.code === 1 ? 'Position non autorisée. Aucune localisation n’a été transmise.' : 'Commune introuvable pour le moment. Aucune position n’a été transmise.';
-    button.disabled = false;
+    status.textContent = error.code === 1
+      ? 'La carte est ouverte. La localisation a été refusée : aucun signe géographique n’a été envoyé.'
+      : 'La carte est ouverte, mais la commune n’a pas pu être déterminée.';
   }, {enableHighAccuracy:false, timeout:10000, maximumAge:300000});
-});
+}
