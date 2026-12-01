@@ -9,7 +9,7 @@ export default {
     if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: cors });
     try {
       const data = await request.json();
-      if (!['Lylou','Ghjulia'].includes(data.name) || !Number.isInteger(data.day) || data.day < 1 || data.day > 18 || !Number.isFinite(data.latitude) || !Number.isFinite(data.longitude)) {
+      if (!['Magalie','Lylou','Ghjulia','Franck'].includes(data.name) || !Number.isInteger(data.day) || data.day < 1 || data.day > 18 || !Number.isFinite(data.latitude) || !Number.isFinite(data.longitude)) {
         return new Response('Invalid payload', { status: 400, headers: cors });
       }
       if (!env.NTFY_TOPIC) return new Response('Missing ntfy configuration', { status: 500, headers: cors });
