@@ -32,3 +32,14 @@
 .visitor-checkin select{width:100%;padding:.75rem;border:1px solid #b99a69;border-radius:8px;background:#fffaf0;color:#453727;font:inherit}
 .checkin-button{padding:.8rem 1rem;border:0;border-radius:8px;background:linear-gradient(135deg,#79552d,#b88b4a);color:#fff;font:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(83,55,26,.2)}
 .checkin-button:disabled{opacity:.55;cursor:wait}.checkin-status{margin:0;font-size:.82rem;color:#695c4a;line-height:1.45}
+
+/* Identification du voyageur avant la révélation de la carte */
+.visitor-gate{position:relative;z-index:1;margin:24px auto 8px;max-width:340px;padding:22px 18px;border:1px solid #c69e7c88;border-radius:16px;background:#fff9edaa}
+.visitor-gate p{font:italic 20px/1.4 'Cormorant Garamond',serif;color:#59456d;margin:0 0 16px}
+.visitor-gate label{display:block;color:#705477;font-size:12px;font-weight:600;margin-bottom:8px}
+.visitor-gate select{width:100%;padding:12px;border:1px solid #c8a77f;border-radius:9px;background:#fffdf8;color:#40334f;font:inherit}
+.visitor-gate .checkin-button,.visitor-checkin .checkin-button{margin-top:13px;padding:11px 18px;border:0;border-radius:24px;background:linear-gradient(100deg,#8b5a87,#526f83);color:white;font:600 12px Manrope,sans-serif;cursor:pointer}
+.visitor-gate.needs-name select{outline:2px solid #b75c73}
+#letterContent[hidden],#visitorGate[hidden]{display:none}
+.visitor-checkin{margin:8px 0 18px}
+.visitor-checkin .checkin-status{font:13px/1.4 Manrope,sans-serif;margin:10px 0;color:#705477}
