@@ -29,12 +29,19 @@
     <section class="closing"><span class="star">✧</span><p>Quatre voyageurs. Trois destinations.<br><em>Une aventure à partager.</em></p><span class="signature">19 DÉCEMBRE 2026</span></section>
   </main>
   <footer>FAIT AVEC MYSTÈRE & TENDRESSE <span>✦</span></footer>
-  <div class="modal" id="modal" aria-hidden="true"><div class="modal-backdrop" data-close></div><article class="letter" role="dialog" aria-modal="true" aria-labelledby="letterTitle"><button class="close" data-close aria-label="Fermer">×</button><div class="letter-top">✦ &nbsp; UN MESSAGE POUR VOUS &nbsp; ✦</div><div class="letter-day" id="letterDay"></div><img class="letter-art" id="letterArt" src="" alt=""><h2 id="letterTitle"></h2><div class="letter-rule">✧</div><p id="letterText"></p>
-      <div class="visitor-checkin" id="visitorCheckin">
-        <label for="visitorName">Qui vient de découvrir ce secret ?</label>
-        <select id="visitorName"><option value="">Choisir son prénom…</option><option value="Lylou">Lylou</option><option value="Ghjulia">Ghjulia</option></select>
-        <button type="button" id="sendCheckin" class="checkin-button">Envoyer un signe au gardien ✨</button>
-        <p class="checkin-status" id="checkinStatus" aria-live="polite">Avec votre accord, la commune sera transmise avec le numéro de la porte.</p>
+  <div class="modal" id="modal" aria-hidden="true"><div class="modal-backdrop" data-close></div><article class="letter" role="dialog" aria-modal="true" aria-labelledby="letterTitle"><button class="close" data-close aria-label="Fermer">×</button><div class="letter-top">✦ &nbsp; UN MESSAGE POUR VOUS &nbsp; ✦</div>
+      <div class="visitor-gate" id="visitorGate">
+        <p>Avant d’ouvrir cette porte, le gardien aimerait savoir qui est là…</p>
+        <label for="visitorName">Qui découvre la carte ?</label>
+        <select id="visitorName"><option value="">Choisir son prénom…</option><option value="Magalie">Magalie</option><option value="Lylou">Lylou</option><option value="Ghjulia">Ghjulia</option><option value="Franck">Franck</option></select>
+        <button type="button" id="revealCard" class="checkin-button">Ouvrir la carte ✨</button>
+      </div>
+      <div id="letterContent" hidden>
+        <div class="letter-day" id="letterDay"></div><img class="letter-art" id="letterArt" src="" alt=""><h2 id="letterTitle"></h2><div class="letter-rule">✧</div><p id="letterText"></p>
+        <div class="visitor-checkin" id="visitorCheckin">
+          <button type="button" id="sendCheckin" class="checkin-button">Envoyer un signe au gardien ✨</button>
+          <p class="checkin-status" id="checkinStatus" aria-live="polite">Avec votre accord, la commune sera transmise avec le numéro de la porte.</p>
+        </div>
       </div>
       <div class="letter-foot">QUATRE VOYAGEURS · DÉCEMBRE 2026</div></article></div>
   <script src="script.js"></script>
